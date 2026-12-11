@@ -35,9 +35,73 @@ function copy(text, msg) {
 // 更新日志：随代码发布自动同步
 const CHANGELOG_MD = `# 📝 更新日志
 
-mdqp 的主要版本变动记录。当前部署版本 **v4.34.0**。
+mdqp 的主要版本变动记录。当前部署版本 **v4.37.1**。
 
 ---
+
+## v4.37.1 · 2026-12-11（标题换成行楷）
+
+> 🔗 部署预览：https://ee5e502f.mdqp.pages.dev
+
+上次标题从黑体换成楷体，这次再往手写方向推一步，改成行楷。「云剪贴板」那几个字能看出连笔了。
+
+顺手修了个小问题：之前有条样式把标题字重又调回 600，毛笔字一加粗就糊。现在统一用 400，不加粗。字距也放了一点点，别挤在一起。
+
+标题走的是系统行楷（Windows 的华文行楷、Mac 的 Xingkai SC 这些），没装的机器会退到楷体，不会空白。字体文件没往站里塞——行楷一整个字库快 4MB，为了几个标题拖慢全站不值当。
+
+## v4.37.0 · 2026-12-11（剪贴板自己的阅读上限 + 后台筛选修好）
+
+> 🔗 部署预览：https://7afb9445.mdqp.pages.dev
+
+发剪贴板的时候多了个选项：同一个人一天最多读这篇几次。默认关着，VIP 和管理员能设，普通用户想用得让管理员在后台单独开。超了就进不去，第二天北京时间 8 点重新算。跟上次那个全站开关不冲突，一个是管全站，一个是管单篇。
+
+后台用户管理的筛选之前一点就出错，查下来是 SQL 里表别名写错了，带上任何条件都会报 no such column。现在搜索、来源、封禁状态、排序都能正常用。
+
+界面又收了一遍：标题换楷体，首页那两个数字改成小卡片，界面上的 emoji 基本去掉了，警告符号留着。
+
+## v4.36.0 · 2026-12-11（阅读上限 + 重置密码）
+
+> 🔗 部署预览：https://cb906417.mdqp.pages.dev
+
+加了两个东西。
+
+**阅读上限**：后台「站点管控」里多了个开关，打开后普通用户一天最多读 20 篇，这个数能改。第二天北京时间 8 点重新算。VIP 和管理员不管。开关默认关着，不开就什么都不记。
+
+**重置密码**：只有开发者能改别人的密码，进用户主页点一下就行。改完对方会收到通知，省得莫名其妙登不上去。不能改自己的，把自己锁外面就搞笑了。普通管理员看不到这个按钮。
+
+界面顺手收拾了下：标签不跟 placeholder 挤一块了，密码能点「显示」，按钮在手机上好按些。字体也换了套，标题没那么黑了，首页索性左对齐。
+
+---
+
+## v4.35.1 · 2026-12-04（UI 第二轮：按钮、卡片、动效收口）
+
+> 🔗 部署预览：https://03248dce.mdqp.pages.dev
+
+昨天那版把营销页收拾了，但首页那些全局组件还是老样子。这版往下抠一层。
+
+**按钮不发光了**：以前主按钮 hover 会带一圈 35% 的蓝色光晕，看着像在冒蓝光。现在只变颜色，干净。圆角统一到 8，和输入框一套。
+
+**卡片 hover 不跳了**：以前鼠标一放上去卡片上浮 3px 还带光环，跟弹簧似的。现在只换边框颜色，稳当。
+
+**动效统一 200ms**：之前 150ms、180ms、260ms 各来各的，现在按钮、输入框、卡片走同一条曲线。开了「减少动态效果」的系统直接全关。
+
+**数字等宽**：统计条、配额、阶梯表里的数字用等宽字形，1 和 0 不会再一样宽看着乱。标题字距也收了一点点。
+
+**小屏标题降到 26px**：32px 在手机上有点压人。
+
+## v4.35.0 · 2026-12-04（去 AI 味：别再一眼看出是 AI 写的）
+
+> 🔗 部署预览：https://6c57130a.mdqp.pages.dev
+
+之前让 AI 写 VIP 和邀请页，它给我整出「解锁全部潜力」「共赢奖励」「更上一层楼」……我自己看着都尴尬，这不就是模板站吗。这版把这块收拾了。
+
+**VIP 和邀请页重写**：删掉空话，只留能核对的东西。VIP 写清楚：字数不限、每日创建不限、金色标识、版本历史、一键导出。邀请奖励 1/3/5/10 人各给什么，按后端真实逻辑改了——之前写「永久 VIP」，其实早改成 1 年了，属于自己打自己脸。对比表里那个「邀请 5 人给置顶」也是空头，后端根本没给，改成「由管理员授予」。
+
+**视觉收口**：紫蓝渐变全砍，全站只留一个靛蓝主色。阴影从「黑块托起」换成细线 + 双层浅影。字号不再 11、11.5、12、12.5 一级一级往上爬，圆角收成 8/12/16 三档。VIP 那六个并排 emoji 卡片改成清单，一眼扫完。
+
+**顺手**：顶栏的 ☰ 🌙 🔔 换成线性 SVG，跟侧栏图标一套。帮助页里「特权随版本扩展」这种话也删了。另外给项目加了份 \`DESIGN.md\`，把规矩写死，省得下次 AI 又自由发挥。
+
+别再给我整紫蓝渐变了。
 
 ## v4.34.0 · 2026-11-20（权益不再空头：版本历史 + 一键导出）
 
@@ -1045,29 +1109,29 @@ function isVip() {
 
 /** v4.0: 角色徽章（含 VIP 金色 + 管理员权限颜色梯度） */
 function roleBadge(role, opts = {}) {
-  if (role === 'developer') return '<span class="badge badge-role badge-dev">🛠 开发者</span>';
+  if (role === 'developer') return '<span class="badge badge-role badge-dev">开发者</span>';
   if (role === 'admin') {
     // 管理员权限等级由调用方传入 permLevel (1-5)，对应 蓝<绿<橙<红<紫
     const lvl = opts.permLevel || 1;
-    return `<span class="badge badge-role badge-admin badge-admin-lvl${lvl}">🛡 管理员</span>`;
+    return `<span class="badge badge-role badge-admin badge-admin-lvl${lvl}">管理员</span>`;
   }
   // VIP 金色徽章
-  if (opts.is_vip) return '<span class="badge badge-role badge-vip">⭐ VIP</span>';
+  if (opts.is_vip) return '<span class="badge badge-role badge-vip">VIP</span>';
   return '';
 }
 
 /** v4.8.2: 他人身份 tag —— 用在首页卡片与剪贴板页的用户名后面（管理员 / 开发者 / 有效 VIP）
  *  VIP 需校验 vip_until 是否过期，过期就不再显示（与 isVip() 判定保持一致）。 */
 function ownerBadge(role, isVipFlag, vipUntil, adminLevel) {
-  if (role === 'developer') return '<span class="badge badge-role badge-dev owner-tag">🛠 开发者</span>';
-  if (role === 'admin') { const lvl = Math.max(1, Math.min(5, adminLevel || 1)); return `<span class="badge badge-role badge-admin badge-admin-lvl${lvl} owner-tag">🛡 管理员</span>`; }
+  if (role === 'developer') return '<span class="badge badge-role badge-dev owner-tag">开发者</span>';
+  if (role === 'admin') { const lvl = Math.max(1, Math.min(5, adminLevel || 1)); return `<span class="badge badge-role badge-admin badge-admin-lvl${lvl} owner-tag">管理员</span>`; }
   if (isVipFlag) {
     let ok = true;
     if (vipUntil) {
       const t = new Date(String(vipUntil).replace(' ', 'T') + 'Z').getTime();
       ok = Number.isFinite(t) ? t > Date.now() : true;
     }
-    if (ok) return '<span class="badge badge-role badge-vip owner-tag">⭐ VIP</span>';
+    if (ok) return '<span class="badge badge-role badge-vip owner-tag">VIP</span>';
   }
   return '';
 }
@@ -1108,7 +1172,7 @@ function maybeShowVersionToast(oldVer, newVer) {
   banner.innerHTML = `
     <div class="vt-icon">✨</div>
     <div class="vt-body">
-      <div class="vt-title">${isFirst ? '🎉 欢迎使用 mdqp · 当前版本 v' + esc(newVer) : 'v' + esc(newVer) + ' 已发布'} · 本次更新日志</div>
+      <div class="vt-title">${isFirst ? '欢迎使用 mdqp · 当前版本 v' + esc(newVer) : 'v' + esc(newVer) + ' 已发布'} · 本次更新日志</div>
       <div class="vt-content">${bodyHtml}</div>
     </div>
     <div class="vt-acts">
@@ -1172,7 +1236,7 @@ function showDegradedBanner(reason) {
     // 用户既点不到按钮也没法让它消失。
     // 改为追加到页面顶部的正常文档流（sticky），随内容排列、不遮挡任何控件。
     b.style.cssText = 'position:relative;z-index:80;background:linear-gradient(90deg,#dc2626,#ea580c);color:#fff;padding:8px 12px 8px 14px;font-size:13px;font-weight:600;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,.22);display:flex;align-items:center;gap:10px';
-    b.innerHTML = '<span style="flex:1">🚨 站点数据库读取额度已用尽，正在降级运行——部分数据暂时读不到，请勿依赖此时新建的内容。</span>';
+    b.innerHTML = '<span style="flex:1">站点数据库读取额度已用尽，正在降级运行——部分数据暂时读不到，请勿依赖此时新建的内容。</span>';
     const btn = document.createElement('button');
     btn.textContent = '✕';
     btn.title = '关闭提示（本站仍在降级运行）';
@@ -1312,7 +1376,7 @@ function renderMd(el, text) {
 function buildOutline(container) {
   const hs = container.querySelectorAll('h1, h2, h3, h4');
   if (!hs.length) return '';
-  let i = 0; let html = '<div class="toc-title">📑 目录</div><ul class="toc-list">';
+  let i = 0; let html = '<div class="toc-title">目录</div><ul class="toc-list">';
   hs.forEach((h) => { if (!h.id) h.id = 'toc-' + i++; const lvl = +h.tagName[1]; html += `<li class="toc-l${lvl}"><a href="javascript:void(0)" data-toc="${h.id}">${esc(h.getAttribute('data-toc-text') || h.textContent || '')}</a></li>`; });
   html += '</ul>'; return html;
 }
@@ -1421,7 +1485,9 @@ function applyTheme(mode) {
   let dark = mode === 'dark';
   if (mode === 'auto') dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  const tb = $('#themeBtn'); if (tb) tb.textContent = dark ? '☀️' : '🌙';
+  const tb = $('#themeBtn'); if (tb) tb.innerHTML = dark
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
   // v4.33：同步移动端浏览器 UI / PWA 状态栏配色（安卓 Chrome、iOS 主屏应用都认这个）
   const tc = document.getElementById('themeColorMeta');
   if (tc) tc.setAttribute('content', dark ? '#0f1115' : '#f4f5f8');
@@ -1475,21 +1541,21 @@ function visitsMiniBar(days) {
 }
 function visitsLine(s) {
   const v = s.visits || { total: 0, days: {} };
-  return `<span class="site-visits">👁 ${v.total} 次 ${visitsMiniBar(v.days)}</span>`;
+  return `<span class="site-visits">${v.total} 次 ${visitsMiniBar(v.days)}</span>`;
 }
 
 async function renderSites() {
   showView('sites');
   const root = document.getElementById('sitesRoot');
   if (!state.me || state.me.type !== 'user') {
-    root.innerHTML = '<div class="sites-login"><div class="chat-empty-illo">🔒</div><p>部署网站需要登录后使用</p><button class="btn btn-primary" id="sitesLogin">🔑 登录</button></div>';
+    root.innerHTML = '<div class="sites-login"><div class="chat-empty-illo">🔒</div><p>部署网站需要登录后使用</p><button class="btn btn-primary" id="sitesLogin">登录</button></div>';
     const b = document.getElementById('sitesLogin'); if (b) b.onclick = () => openAuthModal('login');
     return;
   }
   root.innerHTML = `
     <div class="crumb"><a href="/" data-link>← 首页</a></div>
     <div class="sites-head">
-      <h2>🌐 我的网站</h2>
+      <h2>我的网站</h2>
       <div style="display:flex;gap:8px">
         <button class="btn btn-sm btn-ghost" id="reportSiteBtn">⚠ 举报站点</button>
         <a class="btn btn-sm btn-ghost" href="${SITES_HOST}" target="_blank" rel="noopener">访问托管域名 ↗</a>
@@ -1512,7 +1578,7 @@ async function renderSites() {
     if (!v) { hint.textContent = ''; return; }
     if (!/^[a-z0-9][a-z0-9-]{1,30}$/.test(v)) hint.textContent = '⚠ 格式：2–31 位小写字母 / 数字 / 连字符';
     else if (RESERVED_SLUGS_JS.has(v)) hint.textContent = '⚠ 该标识为保留字，不可用';
-    else hint.textContent = '✓ 将发布于 ' + SITES_HOST + '/' + v;
+    else hint.textContent = '将发布于 ' + SITES_HOST + '/' + v;
   });
   document.getElementById('siteCreateBtn').onclick = async () => {
     const slug = slugInput.value.trim().toLowerCase();
@@ -1573,8 +1639,8 @@ async function loadMySites() {
         ${s.status === 'suspended' ? `<div class="site-suspended" style="margin-top:6px;padding:8px 10px;border-radius:8px;background:#fee2e2;color:#b91c1c;font-size:13px">⛔ 该站点已被管理员封禁${s.suspend_reason ? '：' + esc(s.suspend_reason) : ''}。认为属于误判可以一键申诉。</div>` : ''}
       </div>
       <div class="site-card-actions">
-        ${s.status === 'suspended' ? `<button class="btn btn-sm btn-primary" data-appeal="${esc(s.slug)}">📮 一键申诉</button>` : ''}
-        <a class="btn btn-sm" href="${SITES_HOST}/${esc(s.slug)}" target="_blank" rel="noopener">🔗 访问</a>
+        ${s.status === 'suspended' ? `<button class="btn btn-sm btn-primary" data-appeal="${esc(s.slug)}">一键申诉</button>` : ''}
+        <a class="btn btn-sm" href="${SITES_HOST}/${esc(s.slug)}" target="_blank" rel="noopener">访问</a>
         <button class="btn btn-sm" data-edit="${esc(s.slug)}">编辑</button>
         <button class="btn btn-sm btn-danger" data-del="${esc(s.slug)}">🗑</button>
       </div>
@@ -1600,7 +1666,7 @@ async function renderSiteEditor(slug) {
   showView('sites');
   const root = document.getElementById('sitesRoot');
   if (!state.me || state.me.type !== 'user') {
-    root.innerHTML = '<div class="sites-login"><p>请先登录</p><button class="btn btn-primary" id="seLogin">🔑 登录</button></div>';
+    root.innerHTML = '<div class="sites-login"><p>请先登录</p><button class="btn btn-primary" id="seLogin">登录</button></div>';
     const b = document.getElementById('seLogin'); if (b) b.onclick = () => openAuthModal('login');
     return;
   }
@@ -1610,16 +1676,16 @@ async function renderSiteEditor(slug) {
     <div class="se-layout card">
       <aside class="se-side">
         <div class="se-side-head">
-          <div class="se-side-title">🌐 ${esc(slug)}</div>
+          <div class="se-side-title">${esc(slug)}</div>
           <button class="btn btn-xs btn-primary" id="seNewBtn">＋ 新建</button>
         </div>
         <a class="se-side-link" href="${SITES_HOST}/${esc(slug)}" target="_blank" rel="noopener">${SITES_HOST.replace(/^https?:\/\//, '')}/${esc(slug)} ↗</a>
         <div class="se-side-tools">
-          <label class="btn btn-xs"><input type="file" id="siteFolder" webkitdirectory directory multiple hidden>📁 文件夹</label>
-          <button class="btn btn-xs" id="siteUploadBtn">⬆ 上传</button>
-          <button class="btn btn-xs" id="sePasteBtn">📝 粘贴HTML</button>
-          <button class="btn btn-xs" id="seTplBtn">🎨 模板</button>
-          <button class="btn btn-xs" id="seSnapBtn">🕘 历史版本</button>
+          <label class="btn btn-xs"><input type="file" id="siteFolder" webkitdirectory directory multiple hidden>文件夹</label>
+          <button class="btn btn-xs" id="siteUploadBtn">上传</button>
+          <button class="btn btn-xs" id="sePasteBtn">粘贴HTML</button>
+          <button class="btn btn-xs" id="seTplBtn">模板</button>
+          <button class="btn btn-xs" id="seSnapBtn">历史版本</button>
         </div>
         <div class="se-progress hidden" id="seProgress">
           <div class="se-progress-bar" id="seProgressBar"></div>
@@ -1628,19 +1694,19 @@ async function renderSiteEditor(slug) {
         <div class="se-side-meta" id="seMeta"></div>
         <div class="se-tree" id="seTree"><div class="skeleton-row"></div></div>
         <div class="se-side-foot">
-          <button class="btn btn-sm btn-primary" id="sePublish">🚀 发布</button>
+          <button class="btn btn-sm btn-primary" id="sePublish">发布</button>
           <button class="btn btn-sm" id="seUnpublish">下架</button>
-          <button class="btn btn-sm btn-danger" id="seDelete">🗑 删站</button>
+          <button class="btn btn-sm btn-danger" id="seDelete">删站</button>
         </div>
       </aside>
       <section class="se-main">
         <div class="se-toolbar">
           <span id="sePath" class="se-path muted">未选择文件</span>
           <span class="se-tools">
-            <button class="btn btn-xs" id="sePreviewBtn" disabled>👁 预览</button>
-            <button class="btn btn-xs" id="seRenameBtn" disabled>✎ 重命名</button>
+            <button class="btn btn-xs" id="sePreviewBtn" disabled>预览</button>
+            <button class="btn btn-xs" id="seRenameBtn" disabled>重命名</button>
             <button class="btn btn-xs btn-danger" id="seDelBtn" disabled>🗑</button>
-            <button class="btn btn-xs btn-primary" id="seSaveBtn" disabled>💾 保存</button>
+            <button class="btn btn-xs btn-primary" id="seSaveBtn" disabled>保存</button>
           </span>
         </div>
         <div class="se-editor" id="seEditor">
@@ -1652,7 +1718,7 @@ async function renderSiteEditor(slug) {
           <iframe id="sePreview" class="se-preview-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals"></iframe>
         </div>
       </section>
-      <div class="se-drop hidden" id="seDrop"><div class="se-drop-inner">📂 拖拽文件 / 文件夹到此处上传</div></div>
+      <div class="se-drop hidden" id="seDrop"><div class="se-drop-inner">拖拽文件 / 文件夹到此处上传</div></div>
     </div>`;
 
   const folder = document.getElementById('siteFolder');
@@ -1721,12 +1787,12 @@ async function loadSiteMeta(slug) {
   if (!box) return;
   let html = `<div class="muted">${statusBadge(s.status)} · 总大小 ${fmtBytes(s.size_bytes)} · ${s.file_count || 0} 文件 · ${visitsLine(s)}</div>`;
   if (s.snapshot) {
-    html += `<div class="muted" style="margin-top:4px">🕘 快照 ${s.snapshot.used}/${s.snapshot.limit} · 发布自动留存</div>`;
+    html += `<div class="muted" style="margin-top:4px">快照 ${s.snapshot.used}/${s.snapshot.limit} · 发布自动留存</div>`;
   }
   if (s.status === 'suspended') {
     html += `<div class="site-suspended" style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#fee2e2;color:#b91c1c;font-size:12px">
       ⛔ 已被封禁${s.suspend_reason ? '：' + esc(s.suspend_reason) : ''}
-      <button class="btn btn-xs btn-primary" id="seAppealBtn" style="margin-left:6px">📮 申诉</button></div>`;
+      <button class="btn btn-xs btn-primary" id="seAppealBtn" style="margin-left:6px">申诉</button></div>`;
   }
   box.innerHTML = html;
   const ab = document.getElementById('seAppealBtn');
@@ -1756,7 +1822,7 @@ async function uploadSiteFiles(slug, files) {
   const btn = document.getElementById('siteUploadBtn');
   if (btn) { btn.disabled = true; btn.textContent = '上传中…'; }
   const { ok, data } = await api('/api/sites/' + slug + '/files', { method: 'POST', body: JSON.stringify({ files: arr }) });
-  if (btn) { btn.disabled = false; btn.textContent = '⬆ 上传所选文件'; }
+  if (btn) { btn.disabled = false; btn.textContent = '上传所选文件'; }
   if (!ok) { toast(data?.message || data?.error || '上传失败', 'err'); return; }
   toast('上传成功，已' + (data.status === 'published' ? '发布' : '保存'));
   const folder = document.getElementById('siteFolder'); if (folder) folder.value = '';
@@ -1899,14 +1965,14 @@ async function saveCurrentFile(slug) {
     const res = await api('/api/sites/' + slug + '/files/' + path.split('/').map(encodeURIComponent).join('/'), {
       method: 'PUT', body: JSON.stringify({ content: b64, contentType: guessTypeJs(path) })
     });
-    if (!res.ok) { toast(res.data?.message || res.data?.error || '保存失败', 'err'); btn.textContent = '💾 保存'; btn.disabled = false; return; }
+    if (!res.ok) { toast(res.data?.message || res.data?.error || '保存失败', 'err'); btn.textContent = '保存'; btn.disabled = false; return; }
     state._se.dirty = false;
     toast('已保存，稍等数十秒 CDN 生效');
     await loadSiteTree(slug);
     document.getElementById('seSaveBtn').disabled = true;
   } catch (e) {
     toast('保存出错：' + ((e && e.message) || e), 'err');
-    btn.textContent = '💾 保存'; btn.disabled = false;
+    btn.textContent = '保存'; btn.disabled = false;
   }
 }
 
@@ -2094,11 +2160,11 @@ async function uploadFilesWithProgress(slug, items) {
       });
       done++;
     }
-    fill.style.setProperty('--w', '100%'); txt.textContent = `✓ 已完成 ${items.length} 个文件`;
+    fill.style.setProperty('--w', '100%'); txt.textContent = `已完成 ${items.length} 个文件`;
     toast('上传成功');
     await loadSiteTree(slug); await loadSiteMeta(slug);
   } catch (e) {
-    txt.textContent = '✗ ' + ((e && e.message) || e);
+    txt.textContent = '' + ((e && e.message) || e);
     toast('上传失败：' + ((e && e.message) || e), 'err');
   } finally {
     setTimeout(() => bar.classList.add('hidden'), 1600);
@@ -2216,7 +2282,7 @@ function openTemplatePicker(slug) {
       <div class="tpl-desc">${esc(t.desc)}</div>
       <button class="btn btn-sm btn-primary" data-apply="${t.id}">套用</button>
     </div>`).join('');
-  const m = openModal('🎨 选择模板', `<p class="muted" style="margin:0 0 12px">套用会写入对应文件（如已存在 index.html 将被覆盖）。</p><div class="tpl-grid">${cards}</div>`);
+  const m = openModal('选择模板', `<p class="muted" style="margin:0 0 12px">套用会写入对应文件（如已存在 index.html 将被覆盖）。</p><div class="tpl-grid">${cards}</div>`);
   m.body.querySelectorAll('[data-apply]').forEach((b) => b.onclick = async () => {
     const tpl = SITE_TEMPLATES.find((t) => t.id === b.getAttribute('data-apply'));
     if (!tpl) return;
@@ -2238,7 +2304,7 @@ function openTemplatePicker(slug) {
 
 // ==================== v4.26 2.3 站点快照面板 ====================
 async function openSnapshotPanel(slug) {
-  const m = openModal('🕘 历史版本（快照）', `<div id="snapBody" class="muted">加载中…</div>
+  const m = openModal('历史版本（快照）', `<div id="snapBody" class="muted">加载中…</div>
     <div class="form-row" style="display:flex;gap:8px;margin-top:10px;align-items:center">
       <button class="btn btn-sm btn-primary" id="snapSave">＋ 保存当前为快照</button>
       <span class="muted" style="font-size:12px">发布时会自动留存，普通用户 3 份 / VIP 5 份（管理员可调）</span>
@@ -2353,7 +2419,7 @@ function showBanBanner(reason, until) {
     el.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#7f1d1d,#b91c1c);color:#fff;padding:10px 16px;font-size:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.3)';
     document.body.appendChild(el);
   }
-  el.innerHTML = `🚫 <b>账号已被封禁</b> ${esc(reason)} ${until} <button id="banLogout" style="margin-left:10px;background:#fff;color:#b91c1c;border:none;border-radius:6px;padding:2px 10px;cursor:pointer">退出登录</button>`;
+  el.innerHTML = `<b>账号已被封禁</b> ${esc(reason)} ${until} <button id="banLogout" style="margin-left:10px;background:#fff;color:#b91c1c;border:none;border-radius:6px;padding:2px 10px;cursor:pointer">退出登录</button>`;
   const lo = document.getElementById('banLogout');
   if (lo) lo.onclick = async () => { await api('/api/auth/logout', { method: 'POST' }); location.href = '/'; };
 }
@@ -2364,7 +2430,7 @@ async function loadMe() {
   document.getElementById('banBanner')?.remove();
   if (state.me.type === 'banned') {
     const until = state.me.banUntil ? '（封禁至 ' + esc(fmtDate(String(state.me.banUntil))) + '）' : '（永久封禁）';
-    box.innerHTML = `<span class="guest-chip" style="border-color:rgba(220,38,38,.4);color:#e0524f">🚫 已封禁</span><button class="btn btn-primary" id="loginBtn">🔑 登录</button>`;
+    box.innerHTML = `<span class="guest-chip" style="border-color:rgba(220,38,38,.4);color:#e0524f">已封禁</span><button class="btn btn-primary" id="loginBtn">登录</button>`;
     $('#loginBtn').onclick = () => openAuthModal('login');
     showBanBanner(state.me.banReason || '你因违反社区规范已被封禁', until);
     return;
@@ -2374,7 +2440,7 @@ async function loadMe() {
     $('#logoutBtn').onclick = async () => { await api('/api/auth/logout', { method: 'POST' }); location.href = '/'; };
   } else {
     const left = state.me.type === 'guest' ? Math.max(0, (state.me.limit || 5) - (state.me.count || 0)) : 5;
-    box.innerHTML = `<span class="guest-chip" title="游客模式">游客 · 剩 ${left}</span><button class="btn btn-primary" id="loginBtn">🔑 登录</button>`;
+    box.innerHTML = `<span class="guest-chip" title="游客模式">游客 · 剩 ${left}</span><button class="btn btn-primary" id="loginBtn">登录</button>`;
     $('#loginBtn').onclick = () => openAuthModal('login');
   }
   const al = $('#navAdminLink'); if (al) al.classList.toggle('hidden', !isAdmin());
@@ -2395,7 +2461,7 @@ async function checkMaintenanceMode() {
     if (isAdmin) {
       let b = document.getElementById('maintBanner');
       if (!b) { b = document.createElement('div'); b.id = 'maintBanner'; b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9998;background:#b45309;color:#fff;padding:8px 16px;font-size:14px;text-align:center'; document.body.appendChild(b); }
-      b.innerHTML = '🛡 站点处于维护模式（关战）。非管理员当前看到维护页。<a href="/admin" data-link style="color:#fff;text-decoration:underline">前往后台关闭</a>';
+      b.innerHTML = '站点处于维护模式（关战）。非管理员当前看到维护页。<a href="/admin" data-link style="color:#fff;text-decoration:underline">前往后台关闭</a>';
       return;
     }
     let o = document.getElementById('maintOverlay');
@@ -2413,16 +2479,22 @@ async function openSiteControlModal() {
   const { data } = await api('/api/admin/site-config');
   const c = data || { mode: 'normal', maintenance_title: '网站维护中', maintenance_text: '', disabled_features: {} };
   const df = c.disabled_features || {};
-  const body = `<label class="ff-item" style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="scMaint" ${c.mode==='maintenance'?'checked':''}> <span>🛡 维护模式（关战：非管理员看到维护页）</span></label>
+  const rl = c.read_limit || {};
+  const body = `<label class="ff-item" style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="scMaint" ${c.mode==='maintenance'?'checked':''}> <span>维护模式（关战：非管理员看到维护页）</span></label>
     <hr style="margin:10px 0">
     <div style="font-weight:600;margin-bottom:6px">临时关闭部分功能</div>
-    <label class="ff-item" style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><input type="checkbox" id="scChat" ${df.chat?'checked':''}> <span>💬 关闭聊天</span></label>
-    <label class="ff-item" style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><input type="checkbox" id="scSite" ${df.site?'checked':''}> <span>🌐 关闭站点托管</span></label>
-    <label class="ff-item" style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><input type="checkbox" id="scClip" ${df.clipboard?'checked':''}> <span>📋 关闭剪贴板</span></label>
+    <label class="ff-item" style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><input type="checkbox" id="scChat" ${df.chat?'checked':''}> <span>关闭聊天</span></label>
+    <label class="ff-item" style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><input type="checkbox" id="scSite" ${df.site?'checked':''}> <span>关闭站点托管</span></label>
+    <label class="ff-item" style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><input type="checkbox" id="scClip" ${df.clipboard?'checked':''}> <span>关闭剪贴板</span></label>
     <hr style="margin:10px 0">
     <div class="form-row" style="margin-bottom:8px"><label>维护标题</label><input id="scTitle" class="input" value="${esc(c.maintenance_title||'')}"></div>
-    <div class="form-row" style="margin-bottom:8px"><label>维护说明</label><textarea id="scText" class="input" rows="3">${esc(c.maintenance_text||'')}</textarea></div>`;
-  const m = openModal('🛡 站点管控', body);
+    <div class="form-row" style="margin-bottom:8px"><label>维护说明</label><textarea id="scText" class="input" rows="3">${esc(c.maintenance_text||'')}</textarea></div>
+    <hr style="margin:10px 0">
+    <div class="form-section-title">单人每日阅读上限</div>
+    <label class="ff-item" style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="scReadLimit" ${rl.enabled?'checked':''}> <span>开启后，普通用户每天只能读有限篇；VIP / 管理员不受限</span></label>
+    <div class="form-row" style="margin-bottom:4px"><label for="scReadDaily">每天最多读几篇</label><input id="scReadDaily" class="input" type="number" min="1" max="1000" step="1" value="${Number(rl.daily)||20}"></div>
+    <p class="muted" style="font-size:12px;margin:6px 0 0">按北京时间每天 08:00 重置。开关关掉后不计数。</p>`;
+  const m = openModal('站点管控', body);
   m.foot.innerHTML = `<button class="btn btn-sm" id="scCancel">取消</button><button class="btn btn-sm btn-primary" id="scSave">保存</button>`;
   m.foot.querySelector('#scCancel').onclick = closeModal;
   m.foot.querySelector('#scSave').onclick = async () => {
@@ -2430,7 +2502,11 @@ async function openSiteControlModal() {
       mode: document.getElementById('scMaint').checked ? 'maintenance' : 'normal',
       maintenance_title: document.getElementById('scTitle').value,
       maintenance_text: document.getElementById('scText').value,
-      disabled_features: { chat: document.getElementById('scChat').checked, site: document.getElementById('scSite').checked, clipboard: document.getElementById('scClip').checked }
+      disabled_features: { chat: document.getElementById('scChat').checked, site: document.getElementById('scSite').checked, clipboard: document.getElementById('scClip').checked },
+      read_limit: {
+        enabled: document.getElementById('scReadLimit').checked,
+        daily: parseInt(document.getElementById('scReadDaily').value, 10) || 20
+      }
     };
     const r = await api('/api/admin/site-config', { method: 'POST', body: JSON.stringify(payload) });
     if (r.ok) { toast('已保存'); closeModal(); checkMaintenanceMode(); } else toast('失败：' + (r.data?.message || r.status), 'err');
@@ -2449,12 +2525,12 @@ function avatarHtml(url, name) {
 // ==================== 卡片 ====================
 function clipCard(c) {
   const badges = [];
-  if (c.editable_by_anyone) badges.push('<span class="badge badge-collab">🤝 任何人可编辑</span>');
-  if (c.has_password) badges.push('<span class="badge badge-lock">🔒 需密码</span>');
+  if (c.editable_by_anyone) badges.push('<span class="badge badge-collab">任何人可编辑</span>');
+  if (c.has_password) badges.push('<span class="badge badge-lock">需密码</span>');
   if (c.expires_at) badges.push(`<span class="badge badge-time">⏳ ${esc(expiryText(c.expires_at))}</span>`);
-  if (c.max_views > 0) badges.push(`<span class="badge badge-eye">👁 ${c.views}/${c.max_views}</span>`);
-  if (c.login_required) badges.push('<span class="badge badge-login">🔒 登录可见</span>');
-  if (c.is_public === false) badges.push('<span class="badge">🙈 仅链接可见</span>');
+  if (c.max_views > 0) badges.push(`<span class="badge badge-eye">${c.views}/${c.max_views}</span>`);
+  if (c.login_required) badges.push('<span class="badge badge-login">登录可见</span>');
+  if (c.is_public === false) badges.push('<span class="badge">仅链接可见</span>');
   // v4.8.2: 用户名后的身份 tag。「我的剪贴板」等接口不返回 owner_* 字段，回退到当前登录者
   let oRole = c.owner_role, oVip = c.owner_is_vip, oUntil = c.owner_vip_until;
   if (c.owner_type === 'user' && oRole === undefined && state.me && String(state.me.userId || state.me.id) === String(c.owner_id)) {
@@ -2480,7 +2556,7 @@ async function renderHome() {
   // `$('#heroStats').innerHTML` 会抛 null 异常并中断整个首页渲染（列表一片空白）。
   // 这里做空值保护，并提示强制刷新，而不是静默白屏。
   const heroStats = $('#heroStats');
-  if (stats && heroStats) heroStats.innerHTML = `<span>📋 ${stats.clips} 个剪贴板</span><span>👤 ${stats.users} 位用户</span>`;
+  if (stats && heroStats) heroStats.innerHTML = `<div class="mini-stat"><b>${stats.clips}</b><span>个剪贴板</span></div><div class="mini-stat"><b>${stats.users}</b><span>位用户</span></div>`;
   if (!heroStats || !$('#jumpBtn') || !$('#searchInput') || !$('#clipList')) showStaleShellHint();
 
   // v4.0: 加载公告
@@ -2533,9 +2609,9 @@ function showStaleShellHint() {
 function renderHomeListHead() {
   const t = $('#homeListTitle'); if (!t) return;
   const mine = state.homeScope === 'mine';
-  t.textContent = mine ? '⭐ 我的剪贴板（含私有）' : '🌐 公开剪贴板';
+  t.textContent = mine ? '我的剪贴板（含私有）' : '公开剪贴板';
   const si = $('#searchInput');
-  if (si) si.placeholder = mine ? '🔍 搜索我的剪贴板（标题 / 内容 / 标签）' : '🔍 搜索标题 / 内容 / 作者';
+  if (si) si.placeholder = mine ? '搜索我的剪贴板（标题 / 内容 / 标签）' : '搜索标题 / 内容 / 作者';
 }
 
 /** v4.0: 加载并渲染公告横幅 */
@@ -2546,7 +2622,7 @@ async function loadAnnouncements() {
   if (!data?.announcements?.length) { box.innerHTML = ''; box.classList.add('hidden'); return; }
   box.classList.remove('hidden');
   box.innerHTML = data.announcements.map((a) =>
-    `<div class="announcement-bar">📢 ${md(a.content)}<button class="announcement-close" onclick="this.parentElement.remove()">✕</button></div>`
+    `<div class="announcement-bar">${md(a.content)}<button class="announcement-close" onclick="this.parentElement.remove()">✕</button></div>`
   ).join('');
 }
 
@@ -2622,7 +2698,7 @@ async function openHistoryModal(clipId) {
         <pre class="hist-preview" style="max-height:120px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:12px">${esc((v.content || '').slice(0, 500))}${v.content && v.content.length > 500 ? '…' : ''}</pre>
       </div>`).join('');
   }
-  const m = openModal('🕒 历史版本', body);
+  const m = openModal('历史版本', body);
   m.foot.innerHTML = `<button class="btn" id="histClose">关闭</button>`;
   $('#histClose').onclick = closeModal;
   m.body.querySelectorAll('.hist-restore').forEach((btn) => {
@@ -2651,16 +2727,21 @@ async function renderClip(clipId, pwd = '') {
 
   if (status === 404) return showView('404');
   if (status === 410) {
-    $('#clipGate').innerHTML = emptyHTML('gate', '这个剪贴板已失效', `<p class="muted" style="margin:0">${data?.reason === 'expired' ? '已超过设定的过期时间' : data?.reason === 'reader_limit_reached' ? '已达到读者人数上限' : '已达到阅读次数上限'}</p><a class="btn btn-primary btn-sm" href="/" data-link>回首页</a>`);
+    let gateWhy = '已达到阅读次数上限';
+    if (data?.reason === 'expired') gateWhy = '已超过设定的过期时间';
+    else if (data?.reason === 'reader_limit_reached') gateWhy = '已达到读者人数上限';
+    else if (data?.reason === 'user_read_limit_reached') gateWhy = `${esc(data.message || '今天的阅读次数用完了')}。VIP 不受这个限制。`;
+    else if (data?.reason === 'clip_daily_limit_reached') gateWhy = `${esc(data.message || '这篇今天读够次数了')}。VIP 不受这个限制。`;
+    $('#clipGate').innerHTML = emptyHTML('gate', '这个剪贴板已失效', `<p class="muted" style="margin:0">${gateWhy}</p><a class="btn btn-primary btn-sm" href="/" data-link>回首页</a>`);
     return;
   }
   // v4.0: 登录门禁
   if (status === 401 && data?.error === 'login_required') {
     $('#clipGate').innerHTML = `<div class="gate login-gate">
-      <h2>🔒 ${esc(data.title || '受保护的剪贴板')}</h2>
+      <h2>${esc(data.title || '受保护的剪贴板')}</h2>
       <p class="muted">作者设置了仅<b>登录用户</b>可查看此内容。</p>
       <p>登录后即可访问全部内容，还能创建自己的剪贴板。</p>
-      <a class="btn btn-primary" href="/api/auth/login">🔑 立即登录</a>
+      <a class="btn btn-primary" href="/api/auth/login">立即登录</a>
     </div>`;
     return;
   }
@@ -2694,13 +2775,13 @@ async function renderClip(clipId, pwd = '') {
   $('#clipMeta').textContent = `${timeAgo(data.created_at)}发布${data.updated_at !== data.created_at ? ' · 已编辑' : ''} · 👁 ${data.views}${data.reader_count ? ` · 👥 ${data.reader_count} 人读过` : ''}`;
 
   const badges = [];
-  if (data.editable_by_anyone) badges.push('<span class="badge badge-collab">🤝 任何人可编辑</span>');
-  if (data.has_password) badges.push('<span class="badge badge-lock">🔒 密码保护</span>');
+  if (data.editable_by_anyone) badges.push('<span class="badge badge-collab">任何人可编辑</span>');
+  if (data.has_password) badges.push('<span class="badge badge-lock">密码保护</span>');
   if (data.expires_at) badges.push(`<span class="badge badge-time">⏳ ${esc(expiryText(data.expires_at))}</span>`);
-  if (data.max_views > 0) badges.push(`<span class="badge badge-eye">👁 ${data.views}/${data.max_views} 次</span>`);
-  if (data.max_readers > 0) badges.push(`<span class="badge badge-reader">👥 ${data.reader_count || 0}/${data.max_readers} 人</span>`);
-  if (data.login_required) badges.push('<span class="badge badge-login">🔒 登录可见</span>');
-  if (!data.is_public) badges.push('<span class="badge">🙈 未公开</span>');
+  if (data.max_views > 0) badges.push(`<span class="badge badge-eye">${data.views}/${data.max_views} 次</span>`);
+  if (data.max_readers > 0) badges.push(`<span class="badge badge-reader">${data.reader_count || 0}/${data.max_readers} 人</span>`);
+  if (data.login_required) badges.push('<span class="badge badge-login">登录可见</span>');
+  if (!data.is_public) badges.push('<span class="badge">未公开</span>');
   // v4.7.5 反馈 #5：查看页也显示标签（点击跳首页按标签搜索）
   const vTags = Array.isArray(data.tags) ? data.tags : [];
   if (vTags.length) {
@@ -2709,9 +2790,9 @@ async function renderClip(clipId, pwd = '') {
   $('#clipBadges').innerHTML = badges.join('');
 
   // 操作按钮
-  $('#clipTools').innerHTML = `<button class="btn btn-sm" id="readModeClipBtn">📖 阅读</button><button class="btn btn-sm" id="outlineBtn">📑 目录</button>`;
+  $('#clipTools').innerHTML = `<button class="btn btn-sm" id="readModeClipBtn">阅读</button><button class="btn btn-sm" id="outlineBtn">目录</button>`;
   if (data.can_edit) {
-    $('#clipTools').innerHTML += `<a class="btn btn-sm" href="/edit/${esc(data.clip_id)}" data-link>✏️ 编辑</a><button class="btn btn-sm" id="histBtn">🕒 历史版本</button><button class="btn btn-sm btn-danger" id="delBtn">🗑 删除</button>`;
+    $('#clipTools').innerHTML += `<a class="btn btn-sm" href="/edit/${esc(data.clip_id)}" data-link>编辑</a><button class="btn btn-sm" id="histBtn">历史版本</button><button class="btn btn-sm btn-danger" id="delBtn">删除</button>`;
     $('#histBtn').onclick = () => openHistoryModal(data.clip_id);
     $('#delBtn').onclick = async () => { if (!confirm('确定删除？')) return; const r = await api(`/api/clips/${encodeURIComponent(data.clip_id)}`, { method: 'DELETE' }); if (r.ok) { toast('已删除'); go('/'); } else toast('删除失败：' + (r.data?.error || r.status), 'err'); };
   }
@@ -2741,7 +2822,7 @@ async function renderClip(clipId, pwd = '') {
 
 function passwordGate(clipId, title, err) {
   $('#clipArticle').classList.add('hidden');
-  $('#clipGate').innerHTML = `<div class="gate"><h2>🔒 ${esc(title || '受保护的剪贴板')}</h2><p class="muted">这个剪贴板需要密码才能查看。</p>${err ? `<p class="err-text">${esc(err)}</p>` : ''}<div class="gate-row"><input id="gatePwd" class="input" type="password" placeholder="请输入访问密码" autofocus><button class="btn btn-primary" id="gateBtn">解锁</button></div></div>`;
+  $('#clipGate').innerHTML = `<div class="gate"><h2>${esc(title || '受保护的剪贴板')}</h2><p class="muted">这个剪贴板需要密码才能查看。</p>${err ? `<p class="err-text">${esc(err)}</p>` : ''}<div class="gate-row"><input id="gatePwd" class="input" type="password" placeholder="请输入访问密码" autofocus><button class="btn btn-primary" id="gateBtn">解锁</button></div></div>`;
   const submit = () => { const v = $('#gatePwd').value; if (v) renderClip(clipId, v); };
   $('#gateBtn').onclick = submit;
   $('#gatePwd').onkeydown = (e) => { if (e.isComposing || e.key !== 'Enter') return; submit(); };
@@ -2760,7 +2841,7 @@ async function loadComments(clipId) {
   const comments = data?.comments || [];
 
   let html = `<div class="comments-wrap">
-    <h3 class="comments-title">💬 评论 (${data?.total || 0})</h3>`;
+    <h3 class="comments-title">评论 (${data?.total || 0})</h3>`;
   if (isLoggedIn) {
     html += `<div class="comment-input-row">
       <textarea id="commentInput" class="input comment-area" placeholder="写下你的评论…（支持 @mention 用户，50 等效字内）" maxlength="200" rows="2"></textarea>
@@ -2937,7 +3018,7 @@ const PERM_LABELS = {
   manage_quota: '配额治理（修改 D1 / KV 额度上限）',
   manage_snapshot_quota: '快照配额治理（设置用户快照配额）'
 };
-const FEATURE_LABELS = { custom_slug: '自定义短链', max_views: '阅读次数上限', password: '密码保护', expiry: '定时过期', collaboration: '协作模式', login_required: '登录可见', max_readers: '读者数限制', comments: '评论功能' };
+const FEATURE_LABELS = { custom_slug: '自定义短链', max_views: '阅读次数上限', password: '密码保护', expiry: '定时过期', collaboration: '协作模式', login_required: '登录可见', max_readers: '读者数限制', comments: '评论功能', daily_read_limit: '单人每日阅读上限' };
 const ALL_PERMS = ['ban_user', 'delete_user', 'set_clip_limit', 'manage_feature', 'manage_vip',
   'view_public_clips', 'edit_public_clips', 'delete_public_clips',
   'view_private_clips', 'edit_private_clips', 'delete_private_clips',
@@ -2957,12 +3038,12 @@ const PERM_IMPLY = {
 };
 // 权限分组（用于弹窗分组展示）
 const PERM_GROUPS = [
-  { title: '👥 用户管理', perms: ['ban_user', 'delete_user', 'set_clip_limit', 'manage_feature', 'manage_vip', 'manage_admins'] },
-  { title: '📚 剪贴板管理（公开 / 私有 × 查看 / 编辑 / 删除）', perms: ['view_public_clips', 'edit_public_clips', 'delete_public_clips', 'view_private_clips', 'edit_private_clips', 'delete_private_clips'] },
-  { title: '🌐 网站治理（递进：删除 ⊃ 封禁 ⊃ 查看）', perms: ['view_sites', 'ban_sites', 'delete_sites'] },
-  { title: '🛠 站点与内容', perms: ['manage_comments', 'manage_pages', 'manage_announcements', 'manage_tickets', 'manage_invites', 'manage_settings'] },
-  { title: '💻 代码管理', perms: ['view_code', 'edit_code'] },
-  { title: '🛡 治理与额度（站长可逐项授予）', perms: ['manage_ip', 'manage_sites', 'manage_quota', 'manage_snapshot_quota'] }
+  { title: '用户管理', perms: ['ban_user', 'delete_user', 'set_clip_limit', 'manage_feature', 'manage_vip', 'manage_admins'] },
+  { title: '剪贴板管理（公开 / 私有 × 查看 / 编辑 / 删除）', perms: ['view_public_clips', 'edit_public_clips', 'delete_public_clips', 'view_private_clips', 'edit_private_clips', 'delete_private_clips'] },
+  { title: '网站治理（递进：删除 ⊃ 封禁 ⊃ 查看）', perms: ['view_sites', 'ban_sites', 'delete_sites'] },
+  { title: '站点与内容', perms: ['manage_comments', 'manage_pages', 'manage_announcements', 'manage_tickets', 'manage_invites', 'manage_settings'] },
+  { title: '代码管理', perms: ['view_code', 'edit_code'] },
+  { title: '治理与额度（站长可逐项授予）', perms: ['manage_ip', 'manage_sites', 'manage_quota', 'manage_snapshot_quota'] }
 ];
 
 // v4.15: 层级与权限辅助（前端仅用于按钮置灰 / 颜色，最终以服务端校验为准）
@@ -3041,7 +3122,7 @@ function openPermsModal(displayName, current) {
     // v4.32.3: 操作者只能授予自己拥有的权限；其余权限锁定展示目标当前状态（含 🔒 标记，不可改）
     const groupsHtml = PERM_GROUPS.map((g) => `<div class="perm-group"><div class="perm-group-title">${g.title}</div>${g.perms.map((p) => {
       if (myPerm(p)) return `<label class="ff-item"><input type="checkbox" data-perm="${p}" ${curPerms[p] ? 'checked' : ''}> <span>${PERM_LABELS[p] || p}</span></label>`;
-      return `<label class="ff-item" style="opacity:.55;cursor:not-allowed" title="你无权授予此权限，仅展示目标现状"><input type="checkbox" disabled ${curPerms[p] ? 'checked' : ''}> <span>${PERM_LABELS[p] || p} <i style="font-style:normal;font-size:11px;color:var(--muted)">🔒 你无此权限</i></span></label>`;
+      return `<label class="ff-item" style="opacity:.55;cursor:not-allowed" title="你无权授予此权限，仅展示目标现状"><input type="checkbox" disabled ${curPerms[p] ? 'checked' : ''}> <span>${PERM_LABELS[p] || p} <i style="font-style:normal;font-size:11px;color:var(--muted)">你无此权限</i></span></label>`;
     }).join('')}</div>`).join('');
     const grantable = ALL_PERMS.filter((p) => myPerm(p));
     const allChecked = grantable.length > 0 && grantable.every((p) => curPerms[p]);
@@ -3115,20 +3196,20 @@ function featureFlagBadges(flags) {
 function trustBadge(tl) {
   const labels = ['新手上路', '常驻用户', '活跃用户', '核心用户'];
   const t = Math.max(0, Math.min(3, tl || 0));
-  return `<span class="badge badge-trust tl-${t}" title="信任等级 L${t}">🛡 ${labels[t]} · L${t}</span>`;
+  return `<span class="badge badge-trust tl-${t}" title="信任等级 L${t}">${labels[t]} · L${t}</span>`;
 }
 // 成就徽章（从现有数据派生，无需额外存储）
 function userBadges(u) {
   if (!u) return '';
   const b = [];
-  if (u.cpoauth_bound) b.push('<span class="badge badge-ach">🔗 已连 cpoauth</span>');
-  if (u.has_password && u.cpoauth_bound) b.push('<span class="badge badge-ach">🔒 双保险登录</span>');
-  else if (u.has_password) b.push('<span class="badge badge-ach">🔑 密码登录</span>');
-  if (u.is_vip) b.push('<span class="badge badge-vip">⭐ VIP</span>');
+  if (u.cpoauth_bound) b.push('<span class="badge badge-ach">已连 cpoauth</span>');
+  if (u.has_password && u.cpoauth_bound) b.push('<span class="badge badge-ach">双保险登录</span>');
+  else if (u.has_password) b.push('<span class="badge badge-ach">密码登录</span>');
+  if (u.is_vip) b.push('<span class="badge badge-vip">VIP</span>');
   const clips = u.clip_count || 0;
-  if (clips >= 10) b.push('<span class="badge badge-ach">📋 剪贴板达人</span>');
-  if ((u.invite_count || 0) >= 1) b.push('<span class="badge badge-ach">🎁 邀请达人</span>');
-  if (u.role === 'admin' || u.role === 'developer') b.push('<span class="badge badge-ach">🛡 管理员</span>');
+  if (clips >= 10) b.push('<span class="badge badge-ach">剪贴板达人</span>');
+  if ((u.invite_count || 0) >= 1) b.push('<span class="badge badge-ach">邀请达人</span>');
+  if (u.role === 'admin' || u.role === 'developer') b.push('<span class="badge badge-ach">管理员</span>');
   return b.length ? `<div class="badge-row badges-row">${b.join('')}</div>` : '';
 }
 // 是否应展示竞赛名片：已绑 cpoauth 且有关联的竞赛账号（避免空占位卡满天飞）
@@ -3153,7 +3234,7 @@ async function renderUser(uid) {
   const bioHtml = u.bio ? `<p class="bio">${esc(u.bio)}</p>` : '';
 
   // v4.0: VIP + 功能开关展示
-  const vipBadge = u.is_vip ? ' <span class="badge badge-vip">⭐ VIP</span>' : '';
+  const vipBadge = u.is_vip ? ' <span class="badge badge-vip">VIP</span>' : '';
   const flagsHtml = self || adminView ? `<div class="feature-flags-row">${featureFlagBadges(u.feature_flags)}</div>` : '';
 
   const badgesHtml = userBadges(u);
@@ -3170,24 +3251,25 @@ async function renderUser(uid) {
       </div>
       ${self ? `<button class="icon-btn profile-gear" id="userSettingsBtn" title="设置" aria-label="设置">⚙️</button>` : ''}
     </div>
-    <div class="profile-stats"><span>📋 ${u.clip_count} 个剪贴板</span>${self ? '<span class="badge">这是你</span>' : ''}
-      ${u.invite_code ? `<span>🎁 邀请码：<code class="card-id">${esc(u.invite_code)}</code></span>` : ''}
+    <div class="profile-stats"><span>${u.clip_count} 个剪贴板</span>${self ? '<span class="badge">这是你</span>' : ''}
+      ${u.invite_code ? `<span>邀请码：<code class="card-id">${esc(u.invite_code)}</code></span>` : ''}
     </div>
     <div class="me-section">
-      <h3 class="me-section-title">🏆 战绩概览</h3>
+      <h3 class="me-section-title">战绩概览</h3>
       <div id="userCpCard">${hasCpCard(u) ? cpCardHtml(u.username) : '<p class="muted">该用户暂未关联竞赛账号，无战绩展示。</p>'}</div>
     </div>
     ${linkedAccountChips(linked, self)}
-    ${linked.length || self ? `<div class="profile-actions">${self ? '<a class="btn btn-sm" href="https://www.cpoauth.com/profile" target="_blank" rel="noopener">🔗 关联账号管理（cpoauth）</a>' : ''}</div>` : ''}
-    ${!self ? `<div class="profile-actions"><button class="btn btn-sm btn-primary" id="userMsgBtn">💬 私信 Ta</button></div>` : ''}
+    ${linked.length || self ? `<div class="profile-actions">${self ? '<a class="btn btn-sm" href="https://www.cpoauth.com/profile" target="_blank" rel="noopener">关联账号管理（cpoauth）</a>' : ''}</div>` : ''}
+    ${!self ? `<div class="profile-actions"><button class="btn btn-sm btn-primary" id="userMsgBtn">私信 Ta</button></div>` : ''}
     ${self ? `<div class="profile-wechat"><h4>扫一扫，添加我为好友</h4><img src="/wechat-qr.png" alt="WeChat QR" onerror="this.style.display='none'"></div>` : ''}
-    ${self ? `<div class="invite-section"><details><summary>🎁 邀请好友</summary><div id="inviteInfo" class="invite-info">加载中…</div></details></div>` : ''}
+    ${self ? `<div class="invite-section"><details><summary>邀请好友</summary><div id="inviteInfo" class="invite-info">加载中…</div></details></div>` : ''}
       ${adminView && !self && u.role !== 'developer' ? `<div class="admin-user-actions">
           <b class="muted">管理操作：</b>
           ${u.role === 'admin' ? `<button class="btn btn-sm" data-role-act="user" data-uid="${u.id}">撤下管理</button>` : `<button class="btn btn-sm btn-primary" data-role-act="admin" data-uid="${u.id}">册封管理</button>`}
-          <button class="btn btn-sm btn-warn" data-limit-uid="${u.id}" title="设置剪贴板数量限制">⚖️ 限制</button>
-          <button class="btn btn-sm" style="background:rgba(255,215,0,.12);color:#b8860b;border-color:rgba(255,215,0,.3)" data-vip-uid="${u.id}" title="设置 VIP">⭐ VIP</button>
-          <button class="btn btn-sm" data-feature-uid="${u.id}" title="功能开关">⚙️ 功能</button>
+          <button class="btn btn-sm btn-warn" data-limit-uid="${u.id}" title="设置剪贴板数量限制">限制</button>
+          <button class="btn btn-sm" style="background:rgba(255,215,0,.12);color:#b8860b;border-color:rgba(255,215,0,.3)" data-vip-uid="${u.id}" title="设置 VIP">VIP</button>
+          <button class="btn btn-sm" data-feature-uid="${u.id}" title="功能开关">功能</button>
+          ${state.me?.role === 'developer' ? `<button class="btn btn-sm" data-reset-pwd="${u.id}" title="重置该用户的登录密码（仅开发者）">重置密码</button>` : ''}
           <button class="btn btn-sm btn-danger" data-del-user="${u.id}">删除账号</button>
         </div>` : ''}
     </div></div>`;
@@ -3219,6 +3301,45 @@ async function renderUser(uid) {
   const featBtn = $('#profile [data-feature-uid]');
   if (featBtn) featBtn.onclick = () => { const uid = featBtn.dataset.featureUid; const current = data.user.feature_flags || {}; const input = prompt(`功能开关（每行：功能名 0/1，1=开启）\n\n${Object.entries(FEATURE_LABELS).map(([k,l])=>`${k} [${l}] ${current[k]?1:0}`).join('\n')}\n\n当前值如上，直接改数字即可：`, Object.entries(FEATURE_LABELS).map(([k]) => `${k}:${current[k]?1:0}`).join('\n')); if (input === null) return; const ff = {}; for (const line of input.split('\n')) { const m = line.trim().match(/^(\w+)\s*[=:]\s*([01])$/); if (m && FEATURE_LABELS[m[1]]) ff[m[1]] = m[2] === '1'; } api('/api/admin/users/' + uid, { method: 'PATCH', body: JSON.stringify({ feature_flags: ff }) }).then((r) => { if (r.ok) { toast('功能开关已更新'); renderUser(uid); } else toast('失败', 'err'); }); };
 
+  // v4.36：开发者重置任意用户密码（不能重置自己）
+  const resetPwdBtn = $('#profile [data-reset-pwd]');
+  if (resetPwdBtn) resetPwdBtn.onclick = () => {
+    const uid = resetPwdBtn.dataset.resetPwd;
+    const body = `
+      <p class="muted" style="margin:0 0 14px;line-height:1.6">给 <b>${esc(u.display_name || '该用户')}</b> 设个新密码。旧密码立刻失效，对方会收到通知。</p>
+      <div class="form-row">
+        <label for="rpPwd">新密码</label>
+        <div class="pwd-field">
+          <input id="rpPwd" class="input" type="password" autocomplete="new-password" placeholder="至少 6 位" minlength="6" maxlength="64">
+          <button type="button" class="pwd-toggle" id="rpToggle" aria-label="显示密码">显示</button>
+        </div>
+        <p class="field-hint">6–64 位。别跟别的站用同一个密码。</p>
+      </div>`;
+    const m = openModal('重置登录密码', body);
+    const input = m.body.querySelector('#rpPwd');
+    const toggle = m.body.querySelector('#rpToggle');
+    toggle.onclick = () => {
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      toggle.textContent = show ? '隐藏' : '显示';
+      toggle.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+      input.focus();
+    };
+    m.foot.innerHTML = `<button class="btn btn-sm" id="rpCancel">取消</button><button class="btn btn-sm btn-danger" id="rpSave">确认重置</button>`;
+    m.foot.querySelector('#rpCancel').onclick = closeModal;
+    m.foot.querySelector('#rpSave').onclick = async () => {
+      const pwd = input.value;
+      if (pwd.length < 6 || pwd.length > 64) { toast('密码要 6–64 位', 'err'); return; }
+      if (!confirm('⚠️ 确认重置？旧密码马上失效，对方会收到通知。')) return;
+      const save = m.foot.querySelector('#rpSave');
+      save.disabled = true; save.textContent = '处理中…';
+      const r = await api('/api/admin/users/' + uid + '/reset-password', { method: 'POST', body: JSON.stringify({ password: pwd }) });
+      if (r.ok) { toast(r.data?.message || '已重置'); closeModal(); }
+      else { toast('失败：' + (r.data?.message || r.status), 'err'); save.disabled = false; save.textContent = '确认重置'; }
+    };
+    setTimeout(() => input.focus(), 50);
+  };
+
   const delBtn = $('#profile [data-del-user]');
   if (delBtn) delBtn.onclick = async () => { if (!confirm('⚠️ 确认删除？不可恢复。')) return; const r = await api('/api/admin/users/' + delBtn.dataset.delUser, { method: 'DELETE' }); if (r.ok) { toast('账号已删除'); go('/'); } else toast('失败：' + (r.data?.message || r.status), 'err'); };
 
@@ -3239,11 +3360,11 @@ async function loadInviteInfo() {
       <p><b>邀请链接：</b><input class="input input-sm" id="inviteLinkInput" value="${esc(data.invite_link)}" readonly>
         <button class="btn btn-sm btn-primary" id="copyInviteLinkBtn">复制链接</button></p>
       <div class="invite-stats">
-        <span>📤 已邀请 <b>${data.invite_count}</b> 人</span>
-        <span>📥 被邀请 <b>${data.invited_count}</b> 人首次注册</span>
+        <span>已邀请 <b>${data.invite_count}</b> 人</span>
+        <span>被邀请 <b>${data.invited_count}</b> 人首次注册</span>
       </div>
       <div class="invite-rewards">
-        <h4>🎁 邀请奖励</h4>
+        <h4>邀请奖励</h4>
         <ul>
           <li>邀请 <b>1</b> 人 → 开放所有高级功能</li>
           <li>邀请 <b>3</b> 人 → 开通 <b>VIP</b></li>
@@ -3251,7 +3372,7 @@ async function loadInviteInfo() {
           <li>邀请 <b>10</b> 人 → 开发者大礼包 🎁</li>
         </ul>
       </div>
-      ${data.vip_contact ? `<div class="vip-contact">💡 ${data.vip_contact}</div>` : ''}
+      ${data.vip_contact ? `<div class="vip-contact">${data.vip_contact}</div>` : ''}
     </div>`;
 
   $('#copyInviteCodeBtn').onclick = () => copy(data.invite_code, '邀请码已复制');
@@ -3271,14 +3392,14 @@ async function renderInviteLanding(code) {
   }
 
   hero.innerHTML = `
-    <h1>🎁 你被 ${esc(data.inviter?.name || '一位用户')} 邀请加入 mdqp</h1>
+    <h1>你被 ${esc(data.inviter?.name || '一位用户')} 邀请加入 mdqp</h1>
     <p class="hero-sub">mdqp 是一个 Markdown 云剪贴板——粘上就走，拿链接就分享。<br>注册后你和邀请人都能获得奖励！</p>
     <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap">
-      <button class="btn btn-primary" id="inviteLoginBtn">🔑 注册 / 登录（接受邀请）</button>
+      <button class="btn btn-primary" id="inviteLoginBtn">注册 / 登录（接受邀请）</button>
       <a class="btn btn-ghost" href="/" data-link>先看看再说</a>
     </div>
     <div class="hero-stats" style="margin-top:24px">
-      <span>📋 免登录可用</span><span>🔐 密码保护</span><span>🎁 邀请奖励</span>
+      <span>免登录可用</span><span>密码保护</span><span>邀请奖励</span>
     </div>`;
 
   // 清空列表区域
@@ -3293,8 +3414,8 @@ async function bindInvite(code) {
   const r = await api('/api/invite/bind', { method: 'POST', body: JSON.stringify({ code }) });
   if (r.ok) {
     const granted = r.data?.granted || [];
-    if (granted.length) toast(`🎉 邀请绑定成功！获得：${granted.map(g => g.desc).join('、')}`);
-    else toast('✅ 邀请绑定成功！');
+    if (granted.length) toast(`邀请绑定成功！获得：${granted.map(g => g.desc).join('、')}`);
+    else toast('邀请绑定成功！');
   } else if (r.data?.error === 'cannot_invite_self') { toast('不能邀请自己哦'); }
   else if (r.data?.error === 'invalid_or_used') { toast('邀请码无效或已使用'); }
 }
@@ -3302,7 +3423,7 @@ async function bindInvite(code) {
 // ==================== 邀请中心（营销风格独立页） ====================
 async function renderInvitePage() {
   showView('invite'); const box = $('#invitePageContent');
-  if (state.me?.type !== 'user') { box.innerHTML = `<div class="marketing-page"><div class="mkt-hero"><h1>🎁 <span class="gold">邀请好友</span>，共赢奖励</h1><p class="sub">登录后即可获取你的专属邀请码和链接，分享给朋友，双方都能获得丰厚奖励！</p><div class="cta-row"><a class="btn btn-primary" href="/api/auth/login">🔑 立即登录</a></div></div></div>`; return; }
+  if (state.me?.type !== 'user') { box.innerHTML = `<div class="marketing-page"><div class="mkt-hero"><h1><span class="gold">邀请好友</span></h1><p class="sub">登录后拿到你的邀请码和链接。朋友用它注册，双方都算邀请成功。</p><div class="cta-row"><a class="btn btn-primary" href="/api/auth/login">立即登录</a></div></div></div>`; return; }
 
   box.innerHTML = '<div class="marketing-page"><div class="skeleton-card" style="height:200px"></div></div>';
   const { data } = await api('/api/invite/me');
@@ -3310,18 +3431,18 @@ async function renderInvitePage() {
 
   const rewards = data.rewards?.inviter || [];
   const tiers = [
-    { num: '1', reward: '开放所有高级功能', cls: '' },
-    { num: '3', reward: '开通 ⭐ VIP（永久）', cls: 'tier-gold' },
-    { num: '5', reward: '不限字数 + 剪贴板置顶权限', cls: '' },
-    { num: '10', reward: '开发者大礼包 🎁（加站长微信细谈）', cls: 'tier-diamond' }
+    { num: '1', reward: '自定义短链、密码保护、定时过期、评论等开关', cls: '' },
+    { num: '3', reward: '开通 VIP（1 年）', cls: 'tier-gold' },
+    { num: '5', reward: '单篇字数不限', cls: '' },
+    { num: '10', reward: '开发者大礼包（加站长微信聊）', cls: 'tier-diamond' }
   ];
 
   box.innerHTML = `
     <div class="marketing-page">
       <!-- Hero -->
       <div class="mkt-hero">
-        <h1>🎁 <span class="gold">邀请好友</span>，共赢奖励</h1>
-        <p class="sub">每邀请一位朋友注册 mdqp，你和朋友都能获得奖励。<br>邀请越多，福利越丰厚——甚至可以直接成为 VIP！</p>
+        <h1><span class="gold">邀请好友</span></h1>
+        <p class="sub">朋友通过你的链接注册，你们各得一份奖励。<br>邀请满 3 人自动开通 VIP。</p>
         <div class="cta-row">
           <a class="btn btn-ghost" href="/me" data-link>← 返回个人中心</a>
           <a class="btn btn-primary" href="/vip" data-link>了解 VIP 特权 →</a>
@@ -3330,19 +3451,19 @@ async function renderInvitePage() {
 
       <!-- 邀请卡片 -->
       <div class="mkt-section invite-card">
-        <h2>📨 你的专属邀请</h2>
+        <h2>你的专属邀请</h2>
         <p>分享以下链接或邀请码给你的朋友，他们通过链接<strong>首次注册/登录</strong>后，你们双方都会获得奖励。</p>
         <div class="invite-code-big">${esc(data.invite_code || '------')}</div>
         <input class="input invite-link-input" id="invitePageLink" value="${esc(data.invite_link || '')}" readonly>
         <div class="invite-btn-row">
-          <button class="btn btn-primary btn-sm" id="invCopyLink">📋 复制链接</button>
-          <button class="btn btn-sm" id="invCopyCode">🔤 复制邀请码</button>
+          <button class="btn btn-primary btn-sm" id="invCopyLink">复制链接</button>
+          <button class="btn btn-sm" id="invCopyCode">复制邀请码</button>
         </div>
       </div>
 
       <!-- 奖励阶梯 -->
       <div class="mkt-section">
-        <h2>🏆 邀请奖励阶梯</h2>
+        <h2>邀请奖励阶梯</h2>
         <p>累计邀请人数达到以下目标，自动发放对应奖励（无需手动领取）。</p>
         <table class="tier-table">
           <thead><tr><th>邀请人数</th><th>获得奖励</th></tr></thead>
@@ -3356,23 +3477,22 @@ async function renderInvitePage() {
 
       <!-- 被邀请者奖励 -->
       <div class="mkt-section">
-        <h2>🎁 被邀请者也能获得奖励</h2>
+        <h2>被邀请者也能获得奖励</h2>
         <p>通过邀请链接注册的朋友，将自动获得以下特权：</p>
         <ul style="margin:10px 0 0 20px;line-height:2;color:var(--text);font-size:14px">
-          <li>✅ <b>自定义短链</b> — 用好记的短链代替随机 ID</li>
-          <li>✅ <b>解锁更多高级功能</b>（由管理员配置）</li>
+          <li>自定义短链：用好记的短链代替随机 ID</li>
         </ul>
       </div>
 
       <!-- 微信联系 -->
-      ${data.vip_contact ? `<div class="wechat-contact"><h3>💬 想了解更多？加站长微信</h3><p>${esc(data.vip_contact)}</p><div class="wechat-qr"><img src="/wechat-qr.png" alt="站长微信二维码" onerror="this.style.display='none'"></div></div>` : ''}
+      ${data.vip_contact ? `<div class="wechat-contact"><h3>想了解更多？加站长微信</h3><p>${esc(data.vip_contact)}</p><div class="wechat-qr"><img src="/wechat-qr.png" alt="站长微信二维码" onerror="this.style.display='none'"></div></div>` : ''}
     </div>`;
 
   // 绑定复制按钮
   const copyLinkBtn = $('#invCopyLink');
-  if (copyLinkBtn) copyLinkBtn.onclick = () => { copy(data.invite_link, '✅ 邀请链接已复制'); $('#invitePageLink').select(); };
+  if (copyLinkBtn) copyLinkBtn.onclick = () => { copy(data.invite_link, '邀请链接已复制'); $('#invitePageLink').select(); };
   const copyCodeBtn = $('#invCopyCode');
-  if (copyCodeBtn) copyCodeBtn.onclick = () => copy(data.invite_code, '✅ 邀请码已复制');
+  if (copyCodeBtn) copyCodeBtn.onclick = () => copy(data.invite_code, '邀请码已复制');
 }
 
 // ==================== VIP 页面（营销风格） ====================
@@ -3385,8 +3505,8 @@ async function renderVipPage() {
   box.innerHTML = `
     <div class="marketing-page">
       <div class="mkt-hero">
-        <h1>⭐ <span class="gold">VIP</span> · 解锁全部潜力</h1>
-        <p class="sub">成为 mdqp VIP，享受专属标识、优先支持与更多特权。<br>让你的剪贴板体验更上一层楼。</p>
+        <h1><span class="gold">mdqp VIP</span></h1>
+        <p class="sub">邀请 3 位朋友自动开通，也可以直接加站长微信。<br>开通后：字数不限、每日创建不限、名字带金色标识。</p>
         <div class="cta-row">
           <a class="btn btn-ghost" href="/" data-link>← 返回首页</a>
           <a class="btn btn-primary" href="/invite" data-link>免费邀请赚 VIP →</a>
@@ -3395,20 +3515,19 @@ async function renderVipPage() {
 
       <!-- VIP 特权展示 -->
       <div class="mkt-section">
-        <h2>💎 VIP 专属特权</h2>
+        <h2>VIP 里有什么</h2>
         <div class="vip-grid">
-          <div class="vip-feature-item"><div class="vip-feature-icon">⭐</div><h3>金色标识</h3><p>个人名片上闪耀的 VIP 金色徽章，彰显身份</p></div>
-          <div class="vip-feature-item"><div class="vip-feature-icon">🚀</div><h3>无限可能</h3><p>不受普通用户的功能限制，自由使用全部能力</p></div>
-          <div class="vip-feature-item"><div class="vip-feature-icon">🎯</div><h3>优先支持</h3><p>VIP 用户的问题和建议会被优先处理</p></div>
-          <div class="vip-feature-item"><div class="vip-feature-icon">🎁</div><h3>未来新功能</h3><p>VIP 将自动解锁后续版本新增的高级特性</p></div>
-          <div class="vip-feature-item"><div class="vip-feature-icon">🏷️</div><h3>置顶权限</h3><p>邀请满 5 人后获管理员授予的不限字数+置顶</p></div>
-          <div class="vip-feature-item"><div class="vip-feature-icon">👑</div><h3>社区认可</h3><p>在用户列表中突出显示，更容易被他人发现</p></div>
+          <div class="vip-feature-item"><div class="vip-feature-icon">⭐</div><h3>金色标识</h3><p>名字后面带金色 ⭐，用户列表里一眼能看到。</p></div>
+          <div class="vip-feature-item"><div class="vip-feature-icon">🚀</div><h3>不限量</h3><p>每日 5 个、每月 50 个的创建上限取消，单篇字数也不按等级卡。</p></div>
+          <div class="vip-feature-item"><div class="vip-feature-icon">🕒</div><h3>版本历史</h3><p>改动前的旧版留着，详情页能看、能回退。</p></div>
+          <div class="vip-feature-item"><div class="vip-feature-icon">📦</div><h3>一键导出</h3><p>我的页面打包下载全部剪贴板，JSON 格式。</p></div>
+          <div class="vip-feature-item"><div class="vip-feature-icon">🎯</div><h3>优先看你的</h3><p>工单和反馈优先处理，但不承诺秒回。</p></div>
         </div>
       </div>
 
       <!-- 功能对比 -->
       <div class="mkt-section">
-        <h2>📊 功能对比</h2>
+        <h2>功能对比</h2>
         <table class="compare-table">
           <thead><tr><th>功能</th><th>普通用户</th><th class="compare-highlight">VIP</th></tr></thead>
           <tbody>
@@ -3422,24 +3541,24 @@ async function renderVipPage() {
             <tr><td>@提及</td><td><span class="compare-check">✅</span></td><td class="compare-highlight"><span class="compare-check">✅</span></td></tr>
             <tr><td>登录门禁</td><td><span class="compare-check">✅</span></td><td class="compare-highlight"><span class="compare-check">✅</span></td></tr>
             <tr><td>读者数限制</td><td><span class="compare-check">✅</span></td><td class="compare-highlight"><span class="compare-check">✅</span></td></tr>
-            <tr><td>⭐ 金色 VIP 标识</td><td><span class="compare-cross">—</span></td><td class="compare-highlight"><span class="compare-check">✅</span></td></tr>
-            <tr><td>置顶权限</td><td><span class="compare-cross">—</span></td><td class="compare-highlight"><span class="compare-check">✅ 邀请 5 人</span></td></tr>
+            <tr><td>金色 VIP 标识</td><td><span class="compare-cross">—</span></td><td class="compare-highlight"><span class="compare-check">✅</span></td></tr>
+            <tr><td>置顶权限</td><td><span class="compare-cross">—</span></td><td class="compare-highlight">由管理员授予</td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- 如何获得 VIP -->
       <div class="mkt-section">
-        <h2>🎯 如何获得 VIP？</h2>
+        <h2>怎么拿到 VIP</h2>
         <ol style="margin:10px 0 0 22px;line-height:2.1;font-size:14px;color:var(--text)">
-          <li><b>邀请 3 位朋友</b>注册 → 自动开通永久 VIP（推荐！）</li>
-          <li><b>联系站长</b> → 微信扫码添加好友，说明来意即可开通</li>
+          <li>邀请 3 位朋友注册，自动开通 1 年 VIP。</li>
+          <li>联系站长：微信扫码加好友，说明来意即可开通。</li>
         </ol>
       </div>
 
       <!-- 微信联系卡 -->
       <div class="wechat-contact">
-        <h3>💬 扫码加站长微信，开通 VIP 或了解详情</h3>
+        <h3>扫码加站长微信，开通 VIP 或了解详情</h3>
         <p>备注 "mdqp VIP" 可优先通过</p>
         <div class="wechat-qr"><img src="/wechat-qr.png" alt="站长微信二维码" onerror="this.parentElement.innerHTML='<p style=\'color:rgba(255,255,255,.7)\'>二维码加载中…</p>'"></div>
       </div>
@@ -3451,7 +3570,7 @@ async function renderMe() {
   showView('me'); await loadMe(); const me = state.me;
   if (me.type === 'user') {
     const linked = me.linked_accounts || []; const sigHtml = me.signature ? `<p class="user-signature">「${esc(me.signature)}」</p>` : ''; const bioHtml = me.bio ? `<p class="bio">${esc(me.bio)}</p>` : '';
-    const vipBadge = me.is_vip ? ' <span class="badge badge-vip">⭐ VIP</span>' : '';
+    const vipBadge = me.is_vip ? ' <span class="badge badge-vip">VIP</span>' : '';
     const badgesHtml = userBadges(Object.assign({ clip_count: (me.clips || []).length, cpoauth_bound: me.cpoauth_bound, has_password: me.has_password, is_vip: me.is_vip, invite_count: me.invite_count, role: me.role }, me));
 
     // v4.6: 配额显示（按权益分级，含「不限」）
@@ -3483,20 +3602,20 @@ async function renderMe() {
       ${quotaHtml}
       ${benefitsHtml}
       <div class="me-section">
-        <h3 class="me-section-title">🛡 信任等级</h3>
+        <h3 class="me-section-title">信任等级</h3>
         <div id="meTrustProgress" class="sec-tl-progress"></div>
       </div>
       <div class="me-section">
-        <h3 class="me-section-title">🏆 战绩概览</h3>
+        <h3 class="me-section-title">战绩概览</h3>
         <div id="meCpCard">${hasCpCard(me) ? cpCardHtml(me.username) : '<p class="muted">绑定 cpoauth 并关联竞赛账号后，这里会展示你的竞赛战绩名片。</p>'}</div>
         <div id="meCpSummary" class="cp-summary"></div>
       </div>
       ${linkedAccountChips(linked, true)}
       <div class="profile-stats">
         <a class="btn btn-sm" href="/u/${esc(me.userId)}" data-link>查看公开主页</a>
-        <button class="btn btn-sm" id="meExportBtn">📦 导出数据</button>
-        <a class="btn btn-sm" href="/invite" data-link>🎁 邀请好友</a>
-        <a class="btn btn-sm" href="/vip" data-link>⭐ VIP</a>
+        <button class="btn btn-sm" id="meExportBtn">导出数据</button>
+        <a class="btn btn-sm" href="/invite" data-link>邀请好友</a>
+        <a class="btn btn-sm" href="/vip" data-link>VIP</a>
         <a class="btn btn-sm btn-primary" href="/new" data-link>＋ 新建</a>
       </div>
       <div class="profile-wechat"><h4>扫一扫，添加我为好友</h4><img src="/wechat-qr.png" alt="WeChat QR" onerror="this.style.display='none'"></div>
@@ -3526,7 +3645,7 @@ async function renderMe() {
     $('#meHead').innerHTML = `<div class="notice notice-warn">
       <b>你现在是游客模式</b>
       <p>已创建 ${me.count || 0} / ${me.limit || 5} 个（${period}），还能建 ${left} 个。游客剪贴板<b>任何人都能编辑或删除</b>。</p>
-      <p><button class="btn btn-sm btn-primary" id="meGuestLoginBtn">🔑 登录 / 注册</button> 后日限 5 / 月限 50，且仅你可改自己的内容。</p></div>`;
+      <p><button class="btn btn-sm btn-primary" id="meGuestLoginBtn">登录 / 注册</button> 后日限 5 / 月限 50，且仅你可改自己的内容。</p></div>`;
     // 走统一弹窗而非直跳 cpoauth：第三方登录宕机时仍有密码入口
     const guestLogin = $('#meGuestLoginBtn'); if (guestLogin) guestLogin.onclick = () => openAuthModal('login');
     // 游客模式：不显示 2.0 工具条，按老逻辑渲染全部剪贴板
@@ -3544,7 +3663,7 @@ function meBenefits(me) {
   const unlocksHtml = unlocks.length ? `<div class="me-unlocks muted">${esc(unlocks.join(' · '))}</div>` : '';
   const rows = list.map((b) => `<tr><td>${esc(b.label)}</td><td>${esc(String(b.value))}</td></tr>`).join('');
   return `<div class="me-section">
-    <h3 class="me-section-title">🎁 当前权益（L${me.trust_level || 0}${me.is_vip ? ' + VIP' : ''}）</h3>
+    <h3 class="me-section-title">当前权益（L${me.trust_level || 0}${me.is_vip ? ' + VIP' : ''}）</h3>
     <table class="me-benefits"><tbody>${rows}</tbody></table>
     ${unlocksHtml}
   </div>`;
@@ -3640,11 +3759,11 @@ function stripDupTitle(el, title) {
 
 async function renderPage(slug) {
   if (slug === 'changelog') {
-    showView('page'); $('#pageTitle').textContent = '📝 更新日志'; $('#pageMeta').textContent = 'mdqp 主要版本变动记录 · 随代码发布自动更新';
+    showView('page'); $('#pageTitle').textContent = '更新日志'; $('#pageMeta').textContent = 'mdqp 主要版本变动记录 · 随代码发布自动更新';
     const el = $('#pageContent'); el.className = 'markdown-body changelog'; renderMd(el, CHANGELOG_MD);
-    stripDupTitle(el, '📝 更新日志');
-    $('#pageTools').innerHTML = `<button class="btn btn-sm" id="readModePageBtn">📖 阅读</button>`;
-    $('#readModePageBtn').onclick = () => openReadingMode({ title: '📝 更新日志', meta: $('#pageMeta').textContent, content: CHANGELOG_MD });
+    stripDupTitle(el, '更新日志');
+    $('#pageTools').innerHTML = `<button class="btn btn-sm" id="readModePageBtn">阅读</button>`;
+    $('#readModePageBtn').onclick = () => openReadingMode({ title: '更新日志', meta: $('#pageMeta').textContent, content: CHANGELOG_MD });
     return;
   }
   showView('page'); $('#pageContent').className = 'markdown-body';
@@ -3653,7 +3772,7 @@ async function renderPage(slug) {
   const p = data.page; $('#pageTitle').textContent = p.title || slug; $('#pageMeta').textContent = p.updated_at ? `更新于 ${esc(timeAgo(p.updated_at))}${p.updated_by ? ' · 由 ' + esc(p.updated_by) + ' 编辑' : ''}` : '';
   renderMd($('#pageContent'), p.content);
   stripDupTitle($('#pageContent'), p.title || slug);
-  $('#pageTools').innerHTML = `<button class="btn btn-sm" id="readModePageBtn">📖 阅读</button>` + (isAdmin() ? `<a class="btn btn-sm" href="/edit-page/${esc(slug)}" data-link>✏️ 编辑此页</a><button class="btn btn-sm" id="pageOutlineBtn">📑 目录</button>` : '');
+  $('#pageTools').innerHTML = `<button class="btn btn-sm" id="readModePageBtn">阅读</button>` + (isAdmin() ? `<a class="btn btn-sm" href="/edit-page/${esc(slug)}" data-link>编辑此页</a><button class="btn btn-sm" id="pageOutlineBtn">目录</button>` : '');
   $('#readModePageBtn').onclick = () => openReadingMode({ title: p.title || slug, meta: $('#pageMeta').textContent, content: p.content });
   const ob = $('#pageOutlineBtn'); if (ob) setupToc(ob, $('#pageOutline'), $('#pageContent'));
 }
@@ -3664,33 +3783,33 @@ async function renderPageEditor(slug) {
   const { ok, data } = await api('/api/pages/' + slug);
   if (ok && data?.page) { $('#edTitle').value = data.page.title || ''; $('#edContent').value = data.page.content || ''; }
   else { $('#edTitle').value = slug === 'help' ? '使用帮助' : '关于'; $('#edContent').value = ''; }
-  $('#saveBtn').textContent = '💾 保存页面'; $('#saveBtn').disabled = false; updatePreview(); $('#edContent').oninput = updatePreview; $('#saveBtn').onclick = savePage; bindToolbar(); setupToc($('#tocToggle'), $('#edToc'), $('#edPreview'));
+  $('#saveBtn').textContent = '保存页面'; $('#saveBtn').disabled = false; updatePreview(); $('#edContent').oninput = updatePreview; $('#saveBtn').onclick = savePage; bindToolbar(); setupToc($('#tocToggle'), $('#edToc'), $('#edPreview'));
 }
-async function savePage() { const content = $('#edContent').value; if (!content.trim()) return toast('内容不能为空', 'err'); $('#saveBtn').disabled = true; $('#saveBtn').textContent = '保存中…'; try { const r = await api('/api/pages/' + encodeURIComponent(state.editingPage), { method: 'PUT', body: JSON.stringify({ title: $('#edTitle').value.trim(), content }) }); $('#saveBtn').disabled = false; $('#saveBtn').textContent = '💾 保存页面'; if (r.ok) { toast('页面已保存'); go('/' + state.editingPage); } else toast(r.data?.message || '保存失败：' + (r.data?.error || r.status), 'err'); } catch (e) { $('#saveBtn').disabled = false; $('#saveBtn').textContent = '💾 保存页面'; toast('网络错误，请检查连接后重试', 'err'); } }
+async function savePage() { const content = $('#edContent').value; if (!content.trim()) return toast('内容不能为空', 'err'); $('#saveBtn').disabled = true; $('#saveBtn').textContent = '保存中…'; try { const r = await api('/api/pages/' + encodeURIComponent(state.editingPage), { method: 'PUT', body: JSON.stringify({ title: $('#edTitle').value.trim(), content }) }); $('#saveBtn').disabled = false; $('#saveBtn').textContent = '保存页面'; if (r.ok) { toast('页面已保存'); go('/' + state.editingPage); } else toast(r.data?.message || '保存失败：' + (r.data?.error || r.status), 'err'); } catch (e) { $('#saveBtn').disabled = false; $('#saveBtn').textContent = '保存页面'; toast('网络错误，请检查连接后重试', 'err'); } }
 
 // ==================== 管理后台（v4.0 扩展 tab） ====================
 // v4.21：tab 按细粒度权限显示——没有对应权限的 tab 直接不出现，避免点进去一片 403
 function adminTabs() {
   const list = [
-    { id: 'users', label: '👥 用户' },
-    { id: 'clips', label: '📋 全部剪贴板', show: myPerm('view_public_clips') || myPerm('view_private_clips') },
-    { id: 'pages', label: '📄 站点页面', show: myPerm('manage_pages') },
-    { id: 'sites', label: '🌐 站点', show: myPerm('view_sites') },
-    { id: 'quota', label: '📊 额度' },
-    { id: 'chat', label: '💬 聊天管理' },
-    { id: 'ipgov', label: '🛡 IP 治理', show: myPerm('manage_ip') },
-    { id: 'announcements', label: '📢 公告', show: myPerm('manage_announcements') },
-    { id: 'invites', label: '🎁 邀请', show: myPerm('manage_invites') },
-    { id: 'stats', label: '📊 数据看板' },
-    { id: 'settings', label: '⚙️ 设置', show: myPerm('manage_settings') }
+    { id: 'users', label: '用户' },
+    { id: 'clips', label: '全部剪贴板', show: myPerm('view_public_clips') || myPerm('view_private_clips') },
+    { id: 'pages', label: '站点页面', show: myPerm('manage_pages') },
+    { id: 'sites', label: '站点', show: myPerm('view_sites') },
+    { id: 'quota', label: '额度' },
+    { id: 'chat', label: '聊天管理' },
+    { id: 'ipgov', label: 'IP 治理', show: myPerm('manage_ip') },
+    { id: 'announcements', label: '公告', show: myPerm('manage_announcements') },
+    { id: 'invites', label: '邀请', show: myPerm('manage_invites') },
+    { id: 'stats', label: '数据看板' },
+    { id: 'settings', label: '设置', show: myPerm('manage_settings') }
   ];
   const visible = list.filter((t) => t.show !== false);
   if (!visible.some((t) => t.id === state.adminTab)) state.adminTab = 'users';
   return visible;
 }
 async function renderAdmin() {
-  showView('admin'); await loadMe(); if (!isAdmin()) { $('#adminBox').innerHTML = emptyHTML('admin', '🚫 无权访问', `<p class="muted" style="margin:0">管理后台仅对站点管理员开放</p><a class="btn btn-primary btn-sm" href="/" data-link>回首页</a>`); return; }
-  $('#adminBox').innerHTML = `<h1 class="clip-title">🛡 管理后台</h1><p class="muted">${state.me.role === 'developer' ? '你是本站开发者，拥有一切权限。' : '你是管理员：可管理用户与所有剪贴板、编辑站点页面、发布公告、管理邀请/VIP/评论。'}</p>
+  showView('admin'); await loadMe(); if (!isAdmin()) { $('#adminBox').innerHTML = emptyHTML('admin', '无权访问', `<p class="muted" style="margin:0">管理后台仅对站点管理员开放</p><a class="btn btn-primary btn-sm" href="/" data-link>回首页</a>`); return; }
+  $('#adminBox').innerHTML = `<h1 class="clip-title">管理后台</h1><p class="muted">${state.me.role === 'developer' ? '你是本站开发者，拥有一切权限。' : '你是管理员：可管理用户与所有剪贴板、编辑站点页面、发布公告、管理邀请/VIP/评论。'}</p>
     <div class="admin-tabs">${adminTabs().map((t) => `<button class="btn btn-sm ${state.adminTab === t.id ? 'btn-primary' : ''}" data-tab="${t.id}">${t.label}</button>`).join('')}</div><div id="adminBody"></div>`;
   $$('#adminBox [data-tab]').forEach((b) => { b.onclick = () => { state.adminTab = b.dataset.tab; renderAdmin(); }; });
   if (state.adminTab === 'users') return loadAdminUsers();
@@ -3709,9 +3828,9 @@ async function renderAdmin() {
 // ========== v4.31：额度治理（进度条 + 自动刹车状态）============
 async function loadAdminQuota() {
   const box = $('#adminBody');
-  box.innerHTML = `<div class="list-head"><h2>📊 额度治理</h2><p class="muted">每日额度按北京时间 08:00 至次日 08:00 统计（UTC 日期）。达到 80% 会自动关闭聊天以保护站点</p></div><p class="muted">加载中…</p>`;
+  box.innerHTML = `<div class="list-head"><h2>额度治理</h2><p class="muted">每日额度按北京时间 08:00 至次日 08:00 统计（UTC 日期）。达到 80% 会自动关闭聊天以保护站点</p></div><p class="muted">加载中…</p>`;
   const r = await api('/api/admin/quota');
-  if (!r.ok) { box.innerHTML = `<div class="list-head"><h2>📊 额度治理</h2></div><p class="muted">加载失败：${esc(r.data?.message || r.data?.error || '未知错误')}</p>`; return; }
+  if (!r.ok) { box.innerHTML = `<div class="list-head"><h2>额度治理</h2></div><p class="muted">加载失败：${esc(r.data?.message || r.data?.error || '未知错误')}</p>`; return; }
   const d = r.data;
   const bar = (label, o, tip) => {
     const pct = Math.min(100, o.percent);
@@ -3727,13 +3846,13 @@ async function loadAdminQuota() {
       <div class="muted" style="font-size:11px;margin-top:3px">${tip}</div>
     </div>`;
   };
-  box.innerHTML = `<div class="list-head"><h2>📊 额度治理</h2><p class="muted">每日额度按北京时间 08:00 至次日 08:00 统计（UTC 日期）。达到 80% 会自动关闭聊天以保护站点</p></div>
+  box.innerHTML = `<div class="list-head"><h2>额度治理</h2><p class="muted">每日额度按北京时间 08:00 至次日 08:00 统计（UTC 日期）。达到 80% 会自动关闭聊天以保护站点</p></div>
     <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;margin-bottom:14px">
       ${bar('D1 数据库读取行数', d.d1, 'Cloudflare 免费版每日 500 万行。剪贴板列表 / 聊天 / 后台用户管理是主要消耗方。')}
       ${bar('KV 读取次数', d.kv, 'Cloudflare 免费版每日 10 万次。v4.30 起聊天消息与封禁判定已走 KV 缓存。')}
     </div>
     <div style="background:${d.tripped ? '#fef2f2' : '#f0fdf4'};border:1px solid ${d.tripped ? '#fecaca' : '#bbf7d0'};border-radius:10px;padding:14px;margin-bottom:14px">
-      <strong>${d.tripped ? '⚠️ 自动刹车已触发：聊天功能当前被自动关闭' : '✅ 自动刹车未触发'}</strong>
+      <strong>${d.tripped ? '⚠️ 自动刹车已触发：聊天功能当前被自动关闭' : '自动刹车未触发'}</strong>
       <p class="muted" style="margin:6px 0 10px;font-size:12px">
         ${d.tripped ? '为避免额度耗尽导致全站降级，系统已在配额达到 80% 时自动关闭聊天（最大消耗源）。剪贴板与其他功能不受影响。' :
         `当任一额度达到 ${Math.round((d.trip_threshold || 0.8) * 100)}% 时会自动关闭聊天。这里的数字是<b>估算值</b>——Cloudflare 未提供查询已用配额的 API，系统按各接口经验行数自行累计。`}
@@ -3747,7 +3866,7 @@ async function loadAdminQuota() {
     <p class="muted" style="font-size:12px">统计日：<code>${esc(d.day)}</code>（UTC）　·　上限口径：D1 ${d.limits?.d1?.toLocaleString('zh-CN')} 行 / KV ${d.limits?.kv?.toLocaleString('zh-CN')} 次</p>
     ${d.can_edit_limits ? `
     <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;margin-top:14px">
-      <strong>⚙️ 额度上限设置${d.limits?.is_default ? '（当前使用 Cloudflare 默认值）' : '（已自定义）'}</strong>
+      <strong>额度上限设置${d.limits?.is_default ? '（当前使用 Cloudflare 默认值）' : '（已自定义）'}</strong>
       <p class="muted" style="margin:6px 0 12px;font-size:12px">
         默认 D1 ${Number(d.defaults?.d1||0).toLocaleString('zh-CN')} 行 / KV ${Number(d.defaults?.kv||0).toLocaleString('zh-CN')} 次。
         如果你升级了付费套餐，把上限改成实际额度即可，这样进度条才准确。留空则沿用当前值。
@@ -3799,19 +3918,19 @@ async function loadAdminQuota() {
 // ========== v4.29：聊天管理（群列表 + 一键删群）============
 async function loadAdminChat() {
   const box = $('#adminBody');
-  box.innerHTML = `<div class="list-head"><h2>💬 聊天管理</h2><p class="muted">查看所有群聊与私聊；全站总群受保护不可删除</p></div><p class="muted">加载中…</p>`;
+  box.innerHTML = `<div class="list-head"><h2>聊天管理</h2><p class="muted">查看所有群聊与私聊；全站总群受保护不可删除</p></div><p class="muted">加载中…</p>`;
   const type = state.adminChatType === 'single' ? 'single' : 'group';
   const r = await api('/api/admin/chat-conversations?type=' + type + '&page=' + (state.adminChatPage || 1));
-  if (!r.ok) { box.innerHTML = `<div class="list-head"><h2>💬 聊天管理</h2></div><p class="muted">加载失败：${esc(r.data?.message || r.data?.error || '未知错误')}</p>`; return; }
+  if (!r.ok) { box.innerHTML = `<div class="list-head"><h2>聊天管理</h2></div><p class="muted">加载失败：${esc(r.data?.message || r.data?.error || '未知错误')}</p>`; return; }
   const list = r.data.conversations || [];
-  box.innerHTML = `<div class="list-head"><h2>💬 聊天管理</h2><p class="muted">查看所有群聊与私聊；全站总群受保护不可删除</p></div>
+  box.innerHTML = `<div class="list-head"><h2>聊天管理</h2><p class="muted">查看所有群聊与私聊；全站总群受保护不可删除</p></div>
     <div class="admin-tabs" style="margin-bottom:12px">
-      <button class="btn btn-sm ${type === 'group' ? 'btn-primary' : ''}" data-ctype="group">👥 群聊（${type === 'group' ? list.length : ''}）</button>
-      <button class="btn btn-sm ${type === 'single' ? 'btn-primary' : ''}" data-ctype="single">💬 私聊</button>
+      <button class="btn btn-sm ${type === 'group' ? 'btn-primary' : ''}" data-ctype="group">群聊（${type === 'group' ? list.length : ''}）</button>
+      <button class="btn btn-sm ${type === 'single' ? 'btn-primary' : ''}" data-ctype="single">私聊</button>
     </div>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>${type === 'group' ? '群名' : '会话'}</th><th>群主</th><th>成员</th><th>消息</th><th>加入方式</th><th>最近活跃</th><th>操作</th></tr></thead><tbody>${
       list.length ? list.map((c) => `<tr>
-        <td>${c.is_global ? '<strong>👑 全站总群</strong>' : esc(c.name || '群聊 #' + c.id)}${c.is_global ? '' : `<div class="muted" style="font-size:11px">#${c.id}</div>`}</td>
+        <td>${c.is_global ? '<strong>全站总群</strong>' : esc(c.name || '群聊 #' + c.id)}${c.is_global ? '' : `<div class="muted" style="font-size:11px">#${c.id}</div>`}</td>
         <td>${c.owner_name ? esc(c.owner_name) : '<span class="muted">—</span>'}</td>
         <td>${c.member_count}</td>
         <td>${c.msg_count}</td>
@@ -3840,16 +3959,16 @@ async function loadAdminChat() {
 // ========== v4.29：IP 治理 ==========
 async function loadAdminIpGov() {
   const box = $('#adminBody');
-  box.innerHTML = `<div class="list-head"><h2>🛡 IP 治理</h2><p class="muted">按 IP 聚合注册账号、批量封禁 / 解封。被封 IP 无法注册且访问接口直接拒绝</p></div><p class="muted">加载中…</p>`;
+  box.innerHTML = `<div class="list-head"><h2>IP 治理</h2><p class="muted">按 IP 聚合注册账号、批量封禁 / 解封。被封 IP 无法注册且访问接口直接拒绝</p></div><p class="muted">加载中…</p>`;
   const days = state.adminIpDays || 1;
   const [g, bans] = await Promise.all([
     api('/api/admin/ip-groups?days=' + days),
     api('/api/admin/ip-bans')
   ]);
-  if (!g.ok) { box.innerHTML = `<div class="list-head"><h2>🛡 IP 治理</h2></div><p class="muted">加载失败：${esc(g.data?.message || g.data?.error || '未知错误')}</p>`; return; }
+  if (!g.ok) { box.innerHTML = `<div class="list-head"><h2>IP 治理</h2></div><p class="muted">加载失败：${esc(g.data?.message || g.data?.error || '未知错误')}</p>`; return; }
   const groups = g.data.groups || [];
   const banList = bans.data?.bans || [];
-  box.innerHTML = `<div class="list-head"><h2>🛡 IP 治理</h2><p class="muted">按 IP 聚合注册账号、批量封禁 / 解封。被封 IP 无法注册且访问接口直接拒绝</p></div>
+  box.innerHTML = `<div class="list-head"><h2>IP 治理</h2><p class="muted">按 IP 聚合注册账号、批量封禁 / 解封。被封 IP 无法注册且访问接口直接拒绝</p></div>
     <div class="sites-create" style="margin-bottom:10px">
       <select class="input" id="ipDays" style="max-width:140px">
         <option value="1"${days === 1 ? ' selected' : ''}>近 1 天</option>
@@ -3876,7 +3995,7 @@ async function loadAdminIpGov() {
           ? '近 1 天内没有 IP 记录。可切换到「近 7 天 / 30 天」查看历史——IP 记录只在<b>注册与登录时</b>采集，若你近期没换环境，时间窗内自然是空的。'
           : '该时间段内无IP 记录'}</td></tr>`
     }</tbody></table></div>
-    <h3 style="margin:22px 0 8px">🚫 已封禁的 IP / 网段（${banList.length}）</h3>
+    <h3 style="margin:22px 0 8px">已封禁的 IP / 网段（${banList.length}）</h3>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>目标</th><th>类型</th><th>原因</th><th>解封时间</th><th>操作</th></tr></thead><tbody>${
       banList.length ? banList.map((b) => `<tr>
         <td><code>${esc(b.value)}</code></td>
@@ -3971,14 +4090,14 @@ async function loadAdminStats() {
       }).join('')
     : '<tr><td colspan="3" class="muted">暂无数据</td></tr>';
 
-  box.innerHTML = `<div class="list-head"><h2>📊 数据看板</h2><div>${dayBtns}</div></div>
+  box.innerHTML = `<div class="list-head"><h2>数据看板</h2><div>${dayBtns}</div></div>
     <p class="muted">近 ${days} 天：总事件 <b>${data.total}</b> · 活跃用户（去重）<b>${data.dau}</b></p>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>来源</th><th>事件</th><th>次数</th></tr></thead><tbody>${
       typeRows || '<tr><td colspan="3" class="muted">暂无数据</td></tr>'
     }</tbody></table></div>
-    <div class="list-head"><h2>👥 用户来源分布（共 ${total} 人）</h2></div>
+    <div class="list-head"><h2>用户来源分布（共 ${total} 人）</h2></div>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>来源渠道</th><th>人数</th><th>占比</th></tr></thead><tbody>${srcRows}</tbody></table></div>
-    <div class="list-head"><h2>📈 每日趋势（最近 14 天）</h2></div>
+    <div class="list-head"><h2>每日趋势（最近 14 天）</h2></div>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>日期</th><th>事件数</th><th>活跃用户</th></tr></thead><tbody>${
       dayRows || '<tr><td colspan="3" class="muted">暂无数据</td></tr>'
     }</tbody></table></div>`;
@@ -4012,14 +4131,14 @@ function trackPageView() {
 
 // v4.10: 用户来源渠道选项（与后端 SRC_OK 白名单保持一致）
 const SOURCE_OPTIONS = [
-  { code: 'offline',      label: '🤝 线下分享（同学/朋友推荐）' },
-  { code: 'social',       label: '💬 社交平台分享（QQ/微信/贴吧/小红书等）' },
-  { code: 'oj',           label: '🏆 OJ 分享（洛谷/Codeforces 等讨论区）' },
-  { code: 'other_share',  label: '🔗 其他分享' },
-  { code: 'random',       label: '🎲 随便点到的' },
-  { code: 'ad',           label: '📢 看到广告' },
-  { code: 'search',       label: '🔍 搜索引擎搜到' },
-  { code: 'unknown',      label: '🙈 不方便说' }
+  { code: 'offline',      label: '线下分享（同学/朋友推荐）' },
+  { code: 'social',       label: '社交平台分享（QQ/微信/贴吧/小红书等）' },
+  { code: 'oj',           label: 'OJ 分享（洛谷/Codeforces 等讨论区）' },
+  { code: 'other_share',  label: '其他分享' },
+  { code: 'random',       label: '随便点到的' },
+  { code: 'ad',           label: '看到广告' },
+  { code: 'search',       label: '搜索引擎搜到' },
+  { code: 'unknown',      label: '不方便说' }
 ];
 const SOURCE_LABEL = Object.fromEntries(SOURCE_OPTIONS.map((o) => [o.code, o.label.replace(/^[^一-龥]+ /, '')]));
 const SRC_SEEN_KEY = 'mdqp_src_ask_session';
@@ -4045,7 +4164,7 @@ function showSourceModal() {
     <div id="srcDetailWrap" style="display:none;margin-top:10px">
       <input id="srcDetail" class="input input-sm" maxlength="100" placeholder="补充说明（可选，如具体平台/活动名称）">
     </div>`;
-  const m = openModal('👋 欢迎使用 mdqp', body);
+  const m = openModal('欢迎使用 mdqp', body);
   const grid = m.body.querySelector('#srcGrid');
   const detailWrap = m.body.querySelector('#srcDetailWrap');
   const detailInput = m.body.querySelector('#srcDetail');
@@ -4146,10 +4265,10 @@ async function loadAdminUsers() {
     const lvl = u.role === 'admin' ? Math.max(1, Math.min(5, u.admin_level || 1)) : 0;
     const roleHtml = u.role === 'developer' ? roleBadge('developer') : u.role === 'admin' ? roleBadge('admin', { permLevel: lvl }) : '';
     const vipHtml = u.is_vip ? roleBadge('user', { is_vip: true }) : '';
-    const banHtml = u.banned ? `<span class="badge" style="background:rgba(220,38,38,.15);color:#e0524f;border:1px solid rgba(220,38,38,.4)">🚫 封禁${u.ban_until ? ' 至 ' + esc(fmtDate(u.ban_until)) : '（永久）'}</span>` : '';
+    const banHtml = u.banned ? `<span class="badge" style="background:rgba(220,38,38,.15);color:#e0524f;border:1px solid rgba(220,38,38,.4)">封禁${u.ban_until ? ' 至 ' + esc(fmtDate(u.ban_until)) : '（永久）'}</span>` : '';
     const df = u.disabled_features || 0;
     const dfNames = []; if (df & 1) dfNames.push('聊天'); if (df & 2) dfNames.push('站点'); if (df & 4) dfNames.push('剪贴板');
-    const dfHtml = dfNames.length ? `<div class="badge" style="background:rgba(220,38,38,.15);color:#e0524f;border:1px solid rgba(220,38,38,.4);margin-top:4px">🚫 已禁：${dfNames.join('/')}</div>` : '';
+    const dfHtml = dfNames.length ? `<div class="badge" style="background:rgba(220,38,38,.15);color:#e0524f;border:1px solid rgba(220,38,38,.4);margin-top:4px">已禁：${dfNames.join('/')}</div>` : '';
     const ff = u.feature_flags || {};
     const ffOn = Object.keys(FEATURE_LABELS).filter((k) => ff[k]).map((k) => FEATURE_LABELS[k]);
     const isSelf = String(u.id) === String(state.me?.userId);
@@ -4163,14 +4282,14 @@ async function loadAdminUsers() {
     const dis = (ok, why) => ok ? '' : ' disabled title="' + esc(why) + '"';
     const mute = (ok) => ok ? '' : ' style="opacity:.45;cursor:not-allowed"';
     return `<tr>
-      <td><a href="/u/${u.id}" data-link>${avatarHtml(u.avatar, u.display_name)} <b>${esc(u.display_name)}</b></a>${u.invisible_name ? ` <span class="badge-warn" title="昵称或账号含不可见字符（疑似仿冒）">⚠ 不可见字符</span>` : ''}${u.tag ? ` <span class="tag-chip">${esc(u.tag)}</span>` : ''}<div class="muted" style="font-size:12px">@${esc(u.username)} · #${u.id}</div><div class="muted" style="font-size:12px">📅 ${esc(fmtDate(u.created_at))}</div></td>
+      <td><a href="/u/${u.id}" data-link>${avatarHtml(u.avatar, u.display_name)} <b>${esc(u.display_name)}</b></a>${u.invisible_name ? ` <span class="badge-warn" title="昵称或账号含不可见字符（疑似仿冒）">⚠ 不可见字符</span>` : ''}${u.tag ? ` <span class="tag-chip">${esc(u.tag)}</span>` : ''}<div class="muted" style="font-size:12px">@${esc(u.username)} · #${u.id}</div><div class="muted" style="font-size:12px">${esc(fmtDate(u.created_at))}</div></td>
       <td>${roleHtml} ${vipHtml} ${banHtml}${dfHtml}${lvl ? `<div class="muted" style="font-size:11px">层级 ${lvl}/5</div>` : ''}</td>
       <td>${u.clip_count}</td>
       <td>${u.invite_count}</td>
       <td class="muted" style="font-size:12px;max-width:170px">${ffOn.length ? ffOn.join('、') : '—'}</td>
       <td class="muted" style="font-size:12px">${u.source ? (SOURCE_LABEL[u.source] || esc(u.source)) : '<span class="muted">未填</span>'}${u.source_detail ? `<div style="font-size:11px;opacity:.7">${esc(u.source_detail)}</div>` : ''}</td>
       <td class="admin-actions">
-        <button class="btn btn-sm" data-vip="${u.id}"${dis(cVip, '无 manage_vip 权限或层级不足')}${mute(cVip)}>⭐ VIP</button>
+        <button class="btn btn-sm" data-vip="${u.id}"${dis(cVip, '无 manage_vip 权限或层级不足')}${mute(cVip)}>VIP</button>
         <button class="btn btn-sm" data-ff="${u.id}"${dis(cFeat, '无 manage_feature 权限或层级不足')}${mute(cFeat)}>功能</button>
         ${u.role === 'developer'
           ? '<span class="muted">开发者</span>'
@@ -4185,9 +4304,9 @@ async function loadAdminUsers() {
       </td>
     </tr>`;
   }).join('');
-  box.innerHTML = `<div class="list-head"><h2>👥 用户管理（${users.length} 人 · 共 ${data.total}）</h2>
-    <button class="btn btn-sm" id="siteCtrlBtn">🛡 站点管控</button>
-    ${myPerm('manage_snapshot_quota') ? '<button class="btn btn-sm" id="batchSnapBtn">🕘 批量快照配额</button>' : ''}</div>
+  box.innerHTML = `<div class="list-head"><h2>用户管理（${users.length} 人 · 共 ${data.total}）</h2>
+    <button class="btn btn-sm" id="siteCtrlBtn">站点管控</button>
+    ${myPerm('manage_snapshot_quota') ? '<button class="btn btn-sm" id="batchSnapBtn">批量快照配额</button>' : ''}</div>
     <div class="admin-filter-bar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
       <select id="aufSource" class="input input-sm">${srcOpts}</select>
       <input id="aufActive" class="input input-sm" type="number" min="0" placeholder="最近活跃天数" style="width:110px">
@@ -4196,7 +4315,7 @@ async function loadAdminUsers() {
       <select id="aufSort" class="input input-sm"><option value="id">排序:ID</option><option value="created_at">注册时间</option><option value="last_login">最近登录</option><option value="clip_count">片段数</option><option value="username">用户名</option></select>
       <select id="aufOrder" class="input input-sm"><option value="asc">升序</option><option value="desc">降序</option></select>
       <button id="aufApply" class="btn btn-sm btn-primary">筛选</button>
-      <input id="adminUserSearch" class="input input-sm admin-search" placeholder="🔍 搜索用户名 / @账号 / ID" style="flex:1;min-width:160px">
+      <input id="adminUserSearch" class="input input-sm admin-search" placeholder="搜索用户名 / @账号 / ID" style="flex:1;min-width:160px">
     </div>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>用户</th><th>角色 / VIP / 封禁</th><th>剪贴板</th><th>邀请</th><th>功能开关</th><th>来源</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="pager">
@@ -4291,9 +4410,9 @@ async function loadAdminUsers() {
     const u = users.find((x) => String(x.id) === b.dataset.df);
     const df = u.disabled_features || 0;
     const body = `<div class="ff-grid">
-      <label class="ff-item"><input type="checkbox" data-dfk="chat" ${df & 1 ? 'checked' : ''}> <span>🚫 进入聊天</span></label>
-      <label class="ff-item"><input type="checkbox" data-dfk="site" ${df & 2 ? 'checked' : ''}> <span>🚫 托管站点</span></label>
-      <label class="ff-item"><input type="checkbox" data-dfk="clipboard" ${df & 4 ? 'checked' : ''}> <span>🚫 使用剪贴板</span></label>
+      <label class="ff-item"><input type="checkbox" data-dfk="chat" ${df & 1 ? 'checked' : ''}> <span>进入聊天</span></label>
+      <label class="ff-item"><input type="checkbox" data-dfk="site" ${df & 2 ? 'checked' : ''}> <span>托管站点</span></label>
+      <label class="ff-item"><input type="checkbox" data-dfk="clipboard" ${df & 4 ? 'checked' : ''}> <span>使用剪贴板</span></label>
     </div><p class="muted" style="margin:8px 0 0;font-size:12px">勾选 = 撤销该功能的进入/使用权限；取消勾选 = 恢复。</p>`;
     const m = openModal('功能限制 · ' + u.display_name, body);
     m.foot.innerHTML = `<button class="btn btn-sm" id="dfCancel">取消</button><button class="btn btn-sm btn-primary" id="dfSave">保存</button>`;
@@ -4309,7 +4428,7 @@ async function loadAdminUsers() {
   if (scb) scb.onclick = openSiteControlModal;
   const bsb = $('#batchSnapBtn');
   if (bsb) bsb.onclick = () => {
-    const m = openModal('🕘 批量设置快照配额', `
+    const m = openModal('批量设置快照配额', `
       <p class="muted" style="margin:0 0 8px">普通用户默认 3 份、VIP 5 份；留空 = 恢复按 VIP 派生（NULL）。</p>
       <div class="form-row" style="margin-bottom:8px">作用范围：
         <select id="snapScope" class="input input-sm">
@@ -4414,9 +4533,9 @@ async function loadAdminClips() {
     <td>${c.max_readers ? c.max_readers : '—'}</td>
     <td class="admin-actions"><a class="btn btn-sm" href="/c/${esc(c.clip_id)}" data-link>查看</a>${myPerm(c.is_public ? 'delete_public_clips' : 'delete_private_clips') ? `<button class="btn btn-sm btn-danger" data-delclip="${esc(c.clip_id)}">删除</button>` : ''}</td>
   </tr>`).join('');
-  box.innerHTML = `<div class="list-head"><h2>📋 剪贴板管理（${data.clips.length} 条）</h2>
-    ${myPerm('delete_public_clips') || myPerm('delete_private_clips') ? '<button class="btn btn-sm" id="cleanExpiredBtn" style="margin-right:8px">🧹 清理过期(&gt;3天)</button>' : ''}
-    <input id="adminClipSearch" class="input input-sm admin-search" placeholder="🔍 搜索标题 / 作者"></div>
+  box.innerHTML = `<div class="list-head"><h2>剪贴板管理（${data.clips.length} 条）</h2>
+    ${myPerm('delete_public_clips') || myPerm('delete_private_clips') ? '<button class="btn btn-sm" id="cleanExpiredBtn" style="margin-right:8px">清理过期(&gt;3天)</button>' : ''}
+    <input id="adminClipSearch" class="input input-sm admin-search" placeholder="搜索标题 / 作者"></div>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>标题</th><th>作者</th><th>公开</th><th>登录可见</th><th>读者上限</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   const ce = $('#cleanExpiredBtn');
   if (ce) ce.onclick = async () => {
@@ -4437,7 +4556,7 @@ async function loadAdminPages() {
   const box = $('#adminBody'); box.innerHTML = '加载中…';
   const slugs = ['help', 'about'];
   const pages = await Promise.all(slugs.map(async (s) => { const { data } = await api('/api/pages/' + s); return data?.page || { slug: s, title: s }; }));
-  box.innerHTML = `<div class="list-head"><h2>📄 站点页面</h2><p class="muted">编辑帮助 / 关于页（Markdown）</p></div>
+  box.innerHTML = `<div class="list-head"><h2>站点页面</h2><p class="muted">编辑帮助 / 关于页（Markdown）</p></div>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>页面</th><th>标题</th><th>操作</th></tr></thead><tbody>${
     pages.map((p) => `<tr><td><code class="card-id">${esc(p.slug)}</code></td><td>${esc(p.title || '')}</td><td><a class="btn btn-sm" href="/edit-page/${esc(p.slug)}" data-link>编辑</a></td></tr>`).join('')
   }</tbody></table></div>`;
@@ -4475,7 +4594,7 @@ async function loadAdminSites() {
           : ''}
         ${canDelSites ? `<button class="btn btn-xs btn-danger" data-adsdel="${esc(s.slug)}">删除</button>` : ''}
       </td></tr>`).join('');
-  box.innerHTML = `<div class="list-head"><h2>🌐 站点管理</h2><p class="muted">封禁后用户访问该站会看到 403，站长也无法再改动内容</p></div>
+  box.innerHTML = `<div class="list-head"><h2>站点管理</h2><p class="muted">封禁后用户访问该站会看到 403，站长也无法再改动内容</p></div>
     <div class="sites-create" style="margin-bottom:10px">
       <input class="input" id="adSiteQ" placeholder="搜索 slug / 标题 / 站长" value="${esc(q)}" style="flex:1;min-width:160px">
       <select class="input" id="adSiteStatus" style="max-width:140px">
@@ -4522,9 +4641,9 @@ async function loadAdminAnnouncements() {
   const box = $('#adminBody'); box.innerHTML = '加载中…';
   const { data } = await api('/api/announcements');
   if (!data?.announcements) return (box.innerHTML = emptyHTML('admin', '加载失败', ''));
-  box.innerHTML = `<div class="list-head"><h2>📢 公告管理</h2><button class="btn btn-sm btn-primary" id="addAnnounceBtn">＋ 新增公告</button></div>
+  box.innerHTML = `<div class="list-head"><h2>公告管理</h2><button class="btn btn-sm btn-primary" id="addAnnounceBtn">＋ 新增公告</button></div>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>内容预览</th><th>状态</th><th>时间</th><th>操作</th></tr></thead><tbody>${
-    data.announcements.map((a) => `<tr><td>${esc(a.content.slice(0, 80))}${a.content.length > 80 ? '…' : ''}</td><td>${a.is_active ? '✅ 活跃' : '❌ 停用'}</td><td class="muted">${esc(fmtDateTime(a.updated_at || a.created_at))}</td><td><button class="btn btn-sm btn-danger" data-del-announce="${a.id}">删除</button></td></tr>`).join('')
+    data.announcements.map((a) => `<tr><td>${esc(a.content.slice(0, 80))}${a.content.length > 80 ? '…' : ''}</td><td>${a.is_active ? '活跃' : '❌ 停用'}</td><td class="muted">${esc(fmtDateTime(a.updated_at || a.created_at))}</td><td><button class="btn btn-sm btn-danger" data-del-announce="${a.id}">删除</button></td></tr>`).join('')
   }</tbody></table></div>`;
   $$('#adminBody [data-del-announce]').forEach((b) => { b.onclick = async () => { if (!confirm('删除公告？')) return; const r = await api(`/api/announcements/${b.dataset.delAnnounce}`, { method: 'DELETE' }); if (r.ok) { toast('已删除'); loadAdminAnnouncements(); } else toast(r.data?.message || '删除失败', 'err'); }; });
   $('#addAnnounceBtn').onclick = () => {
@@ -4550,9 +4669,9 @@ async function loadAdminInvites() {
   const { data } = await api('/api/admin/users');
   if (!data?.users) return (box.innerHTML = emptyHTML('admin', '加载失败', ''));
   const inviteRows = data.users.filter((u) => u.invite_count > 0 || u.inviter_id);
-  box.innerHTML = `<div class="list-head"><h2>🎁 邀请记录</h2><p class="muted">以下用户有邀请活动（共 ${inviteRows.length} 人）</p></div>
+  box.innerHTML = `<div class="list-head"><h2>邀请记录</h2><p class="muted">以下用户有邀请活动（共 ${inviteRows.length} 人）</p></div>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>用户</th><th>邀请码</th><th>邀请人数</th><th>被谁邀请</th><th>VIP</th></tr></thead><tbody>${
-    inviteRows.map((u) => `<tr><td><a href="/u/${u.id}" data-link>${avatarHtml(u.avatar, u.display_name)} ${esc(u.display_name)}</a></td><td><code class="card-id">${esc(u.invite_code)}</code></td><td><b>${u.invite_count}</b></td><td>${u.inviter_id ? `<a href="/u/${u.inviter_id}" data-link">ID:${u.inviter_id}</a>` : '—'}</td><td>${u.is_vip ? '⭐ VIP' : '—'}</td></tr>`).join('')
+    inviteRows.map((u) => `<tr><td><a href="/u/${u.id}" data-link>${avatarHtml(u.avatar, u.display_name)} ${esc(u.display_name)}</a></td><td><code class="card-id">${esc(u.invite_code)}</code></td><td><b>${u.invite_count}</b></td><td>${u.inviter_id ? `<a href="/u/${u.inviter_id}" data-link">ID:${u.inviter_id}</a>` : '—'}</td><td>${u.is_vip ? 'VIP' : '—'}</td></tr>`).join('')
   }</tbody></table></div>`;
 }
 
@@ -4561,7 +4680,7 @@ async function loadAdminSettings() {
   const box = $('#adminBody'); box.innerHTML = '加载中…';
   const { data } = await api('/api/admin/settings');
   if (!data?.settings) return (box.innerHTML = emptyHTML('admin', '加载失败', ''));
-  box.innerHTML = `<div class="list-head"><h2>⚙️ 站点设置</h2></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>键</th><th>值</th><th>操作</th></tr></thead><tbody>${
+  box.innerHTML = `<div class="list-head"><h2>站点设置</h2></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>键</th><th>值</th><th>操作</th></tr></thead><tbody>${
     data.settings.map((s) => `<tr><td><code class="card-id">${esc(s.key)}</code></td><td style="max-width:400px;word-break:break-all">${esc(String(s.value).slice(0, 120))}${String(s.value).length > 120 ? '…' : ''}</td><td><button class="btn btn-sm" data-set-key="${esc(s.key)}">修改</button></td></tr>`).join('')
   }</tbody></table></div>`;
   $$('#adminBody [data-set-key]').forEach((b) => { b.onclick = () => {
@@ -4584,22 +4703,32 @@ async function renderEditor(clipId) {
   showView('edit'); await loadMe(); const me = state.me; state.editing = null; state.editingPage = null; $('#advBox').classList.remove('hidden');
   const notice = $('#guestNotice');
   if (me.type === 'user') { notice.classList.add('hidden'); $('#editorIdentity').textContent = '以 ' + me.name + ' 身份发布'; $('#edCollabWrap').classList.remove('hidden'); }
-  else { const left = Math.max(0, (me.limit || 5) - (me.count || 0)); notice.classList.remove('hidden'); notice.className = 'notice notice-warn'; notice.innerHTML = `<b>⚠️ 游客模式（还能建 ${left} 个）</b><p>游客创建的剪贴板会被标记为<b>「任何人可编辑/删除」</b>。<a href="/api/auth/login">登录</a> 后额度更多且仅你可改。</p>`; $('#editorIdentity').textContent = '以游客身份发布'; $('#edCollabWrap').classList.add('hidden'); if (!clipId && left <= 0) { notice.innerHTML = `<b>🚫 游客配额已用完</b><p>请删掉一些旧剪贴板，或 <a href="/api/auth/login">登录</a>。</p>`; $('#saveBtn').disabled = true; } else { $('#saveBtn').disabled = false; } }
+  else { const left = Math.max(0, (me.limit || 5) - (me.count || 0)); notice.classList.remove('hidden'); notice.className = 'notice notice-warn'; notice.innerHTML = `<b>⚠️ 游客模式（还能建 ${left} 个）</b><p>游客创建的剪贴板会被标记为<b>「任何人可编辑/删除」</b>。<a href="/api/auth/login">登录</a> 后额度更多且仅你可改。</p>`; $('#editorIdentity').textContent = '以游客身份发布'; $('#edCollabWrap').classList.add('hidden'); if (!clipId && left <= 0) { notice.innerHTML = `<b>游客配额已用完</b><p>请删掉一些旧剪贴板，或 <a href="/api/auth/login">登录</a>。</p>`; $('#saveBtn').disabled = true; } else { $('#saveBtn').disabled = false; } }
 
   if (clipId) {
     const { ok, data } = await api('/api/clips/' + encodeURIComponent(clipId));
     if (!ok || !data) return showView('404');
     if (!data.can_edit) { toast('没有编辑权限', 'err'); return go('/c/' + clipId, true); }
-    state.editing = data; $('#edTitle').value = data.title || ''; $('#edContent').value = data.content || ''; $('#edPublic').checked = !!data.is_public; $('#edCollab').checked = !!data.editable_by_anyone; $('#edMaxViews').value = data.max_views || 0; $('#edSlug').value = data.clip_id; $('#edPassword').placeholder = data.has_password ? '（已设密码，留空=保持不变）' : '留空 = 不加密'; $('#saveBtn').textContent = '💾 保存修改';
+    state.editing = data; $('#edTitle').value = data.title || ''; $('#edContent').value = data.content || ''; $('#edPublic').checked = !!data.is_public; $('#edCollab').checked = !!data.editable_by_anyone; $('#edMaxViews').value = data.max_views || 0; $('#edSlug').value = data.clip_id; $('#edPassword').placeholder = data.has_password ? '（已设密码，留空=保持不变）' : '留空 = 不加密'; $('#saveBtn').textContent = '保存修改';
     // v4.0: 短链修改（如果有权限）
     const canEditSlug = me.feature_flags?.custom_slug || isAdmin();
     if (canEditSlug) { $('#edSlug').disabled = false; $('#edSlug').title = '可修改短链（保存后旧链接自动跳转新链接）'; }
     // v4.0: 预填登录门禁 / 读者上限
     $('#edLoginRequired').checked = !!data.login_required;
     $('#edMaxReaders').value = data.max_readers || 0;
+    $('#edDailyLimit').value = data.daily_read_limit || 0;
     // v4.6: 标签回填
     if ($('#edTags')) $('#edTags').value = (data.tags || []).join(',');
-  } else { $('#edTitle').value = ''; $('#edContent').value = ''; $('#edPublic').checked = true; $('#edCollab').checked = false; $('#edMaxViews').value = 0; $('#edPassword').value = ''; $('#edSlug').value = ''; $('#edSlug').disabled = !(me.feature_flags?.custom_slug || isAdmin()); $('#edExpiry').value = 'never'; $('#saveBtn').textContent = '🚀 发布'; if ($('#edTags')) $('#edTags').value = ''; }
+  } else { $('#edTitle').value = ''; $('#edContent').value = ''; $('#edPublic').checked = true; $('#edCollab').checked = false; $('#edMaxViews').value = 0; $('#edPassword').value = ''; $('#edSlug').value = ''; $('#edSlug').disabled = !(me.feature_flags?.custom_slug || isAdmin()); $('#edExpiry').value = 'never'; $('#edDailyLimit').value = 0; $('#saveBtn').textContent = '发布'; if ($('#edTags')) $('#edTags').value = ''; }
+
+  // v4.37: 单人每日阅读上限——VIP / 管理员 / 被单独授权的用户才能设置
+  const canDailyLimit = isVip() || isAdmin() || !!me.feature_flags?.daily_read_limit;
+  const dl = $('#edDailyLimit');
+  if (dl) {
+    dl.disabled = !canDailyLimit;
+    const hint = $('#edDailyLimitHint');
+    if (hint) hint.hidden = canDailyLimit;
+  }
 
   const ed = $('#edContent');
   updatePreview(); autoGrow(ed);
@@ -4631,7 +4760,7 @@ function setupDraft(clipId) {
   if (differs && (saved.title || (saved.content || '').trim())) {
     const when = saved.at ? new Date(saved.at).toLocaleString() : '之前';
     bar.classList.remove('hidden');
-    bar.innerHTML = `<b>📋 发现未保存的草稿</b>（${esc(when)} 自动保存） <button class="btn btn-sm btn-primary" id="draftRestore">恢复草稿</button> <button class="btn btn-sm btn-ghost" id="draftDiscard">放弃</button>`;
+    bar.innerHTML = `<b>发现未保存的草稿</b>（${esc(when)} 自动保存） <button class="btn btn-sm btn-primary" id="draftRestore">恢复草稿</button> <button class="btn btn-sm btn-ghost" id="draftDiscard">放弃</button>`;
     $('#draftRestore').onclick = () => { $('#edTitle').value = saved.title || ''; $('#edContent').value = saved.content || ''; updatePreview(); autoGrow($('#edContent')); bar.classList.add('hidden'); toast('草稿已恢复'); };
     $('#draftDiscard').onclick = () => { clearDraft(clipId); bar.classList.add('hidden'); };
   } else { bar.classList.add('hidden'); }
@@ -4749,6 +4878,9 @@ async function saveClip() {
     if (cc > lim) { toast(`内容 ${cc} 等效字，超出当前上限 ${lim}（提升信任等级可解锁更高额度）`, 'err'); return; }
   }
   const body = { title: $('#edTitle').value.trim(), content, is_public: $('#edPublic').checked, expires_in: $('#edExpiry').value, max_views: parseInt($('#edMaxViews').value) || 0 };
+  // v4.37: 无权限时不提交该字段，后端保持原值（不会清掉已有的限制）
+  const dlEl = $('#edDailyLimit');
+  if (dlEl && !dlEl.disabled) body.daily_read_limit = parseInt(dlEl.value) || 0;
   // v4.6: 标签
   const tagsRaw = $('#edTags')?.value || '';
   const tags = tagsRaw.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
@@ -4767,11 +4899,11 @@ async function saveClip() {
   const path = state.editing ? '/api/clips/' + encodeURIComponent(state.editing.clip_id) : '/api/clips';
   try {
     const r = await api(path, { method: state.editing ? 'PUT' : 'POST', body: JSON.stringify(body) });
-    $('#saveBtn').disabled = false; $('#saveBtn').textContent = state.editing ? '💾 保存修改' : '🚀 发布';
+    $('#saveBtn').disabled = false; $('#saveBtn').textContent = state.editing ? '保存修改' : '发布';
     if (r.ok) { clearDraft(state.editing ? state.editing.clip_id : null); toast(state.editing ? '已保存' : '发布成功！'); go('/c/' + (r.data.clip_id || state.editing.clip_id)); }
     else { toast(r.data?.message || '失败：' + (r.data?.error || '状态码 ' + r.status), 'err'); }
   } catch (e) {
-    $('#saveBtn').disabled = false; $('#saveBtn').textContent = state.editing ? '💾 保存修改' : '🚀 发布';
+    $('#saveBtn').disabled = false; $('#saveBtn').textContent = state.editing ? '保存修改' : '发布';
     toast('网络错误，请检查连接后重试', 'err');
   }
 }
@@ -4989,7 +5121,7 @@ async function renderTickets() {
   box.innerHTML = `
     <div class="tk-head">
       <div>
-        <h1 class="clip-title">🎫 工单中心</h1>
+        <h1 class="clip-title">工单中心</h1>
         <p class="muted">遇到问题、有好点子、发现违规内容？提交工单，所有人都能看到处理进度，管理员会逐一处理。</p>
       </div>
       <button class="btn btn-primary" id="newTicketBtn">＋ 发起工单</button>
@@ -5034,14 +5166,14 @@ async function loadTicketList() {
   if (!ok || !data?.tickets) { el.innerHTML = '<div class="empty">加载失败</div>'; return; }
   const list = data.tickets;
   const cnt = $('#tkCount'); if (cnt) cnt.textContent = '共 ' + (data.total || 0) + ' 条';
-  if (!list.length) { el.innerHTML = '<div class="empty">🎉 暂时没有工单，点右上角发起一个吧</div>'; return; }
+  if (!list.length) { el.innerHTML = '<div class="empty">暂时没有工单，点右上角发起一个吧</div>'; return; }
   el.innerHTML = list.map((t) => {
     const preview = (t.content || '').replace(/\s+/g, ' ').trim().slice(0, 100);
     return `
     <a class="tk-card" href="/tickets/${esc(t.code)}" data-link>
       <div class="tk-card-row tk-card-top">
         <span class="tk-title">${esc(t.title || '未命名工单')}</span>
-        ${t.reply_count ? `<span class="badge tk-replies">💬 ${t.reply_count}</span>` : ''}
+        ${t.reply_count ? `<span class="badge tk-replies">${t.reply_count}</span>` : ''}
       </div>
       <div class="tk-card-row tk-card-meta">
         <span class="badge badge-collab">${esc(t.category_label)}</span>
@@ -5126,7 +5258,7 @@ async function renderTicketDetail(code) {
         ${site && site.exists ? `
           <div class="tk-admin-row">
             ${myPerm('ban_sites') ? (site.status === 'suspended'
-              ? `<button class="btn btn-sm" id="tkUnsusSiteBtn">✅ 申诉成立：解除封禁站点 ${esc(site.slug)}</button>`
+              ? `<button class="btn btn-sm" id="tkUnsusSiteBtn">申诉成立：解除封禁站点 ${esc(site.slug)}</button>`
               : `<button class="btn btn-sm btn-danger" id="tkSusSiteBtn">封禁站点 ${esc(site.slug)}（立即 403）</button>`) : ''}
             ${myPerm('delete_sites') ? `<button class="btn btn-sm btn-danger" id="tkDelSiteBtn">删除该站点（含全部文件）</button>` : ''}
           </div>` : ''}
@@ -5187,9 +5319,9 @@ async function renderNewTicket() {
   box.innerHTML = `
     <div class="tk-detail">
       <div class="crumb"><a href="/tickets" data-link>← 工单中心</a></div>
-      <h1 class="clip-title">🎫 发起工单</h1>
+      <h1 class="clip-title">发起工单</h1>
       <p class="muted">描述你遇到的问题、建议或遇到的情况。所有工单公开可见，管理员会逐一处理。支持 Markdown 格式。</p>
-      ${isAppeal ? `<div class="tk-appeal-note">📮 你正在申诉：${target.kind === 'site' ? '站点 <code>' + esc(target.id) + '</code>' : '片段 <code>' + esc(target.id) + '</code>'}。请在下方说明申诉理由，管理员核实后会恢复。</div>` : ''}
+      ${isAppeal ? `<div class="tk-appeal-note">你正在申诉：${target.kind === 'site' ? '站点 <code>' + esc(target.id) + '</code>' : '片段 <code>' + esc(target.id) + '</code>'}。请在下方说明申诉理由，管理员核实后会恢复。</div>` : ''}
       ${isReport ? `<div class="tk-appeal-note">⚠ 你正在举报：${target.kind === 'site' ? '站点 <code>' + esc(target.id) + '</code>' : '片段 <code>' + esc(target.id) + '</code>'}。请写清楚违规之处，管理员核实后会下架 / 封禁。</div>` : ''}
       <div class="tk-form-row"><label>分类
         <select id="ntCat" class="input-sm">
@@ -5215,7 +5347,7 @@ async function renderNewTicket() {
           <button data-md="code" title="代码块">‹›</button>
           <button data-md="quote" title="引用">❝</button>
           <button data-md="list" title="列表">•</button>
-          <button id="ntPreviewToggle" class="tb-toggle">👁 实时预览</button>
+          <button id="ntPreviewToggle" class="tb-toggle">实时预览</button>
           <span class="tb-count muted" id="ntCharCount">0 字</span>
         </div>
         <div class="tk-editor-split editor-split" id="ntSplit">
@@ -5233,7 +5365,7 @@ async function renderNewTicket() {
   ta.value = pf.content || '';
   if (preCat === 'bug' && !ta.value.trim()) ta.value = bugReportContent(null);
   cat.value = preCat;
-  const hint = { bug: '🐞 已自动附带环境信息，补充「我当时的操作 / 期望结果」即可', suggestion: '💡 说说你的想法或改进建议', other: '💬 其它问题或咨询', appeal: '📮 说明你认为属于误判的理由，管理员核实后会解封站点 / 恢复内容', report: '⚠ 写清楚违规之处，管理员核实后会下架 / 封禁该对象' };
+  const hint = { bug: '已自动附带环境信息，补充「我当时的操作 / 期望结果」即可', suggestion: '说说你的想法或改进建议', other: '其它问题或咨询', appeal: '说明你认为属于误判的理由，管理员核实后会解封站点 / 恢复内容', report: '⚠ 写清楚违规之处，管理员核实后会下架 / 封禁该对象' };
   $('#ntCatHint').textContent = hint[preCat] || '';
   cat.onchange = () => {
     const c = cat.value;
@@ -5284,26 +5416,26 @@ function diffLines(a, b) {
 async function renderAdminCode() {
   showView('admin-code');
   await loadMe();
-  if (!isAdmin()) { $('#adminCodeBox').innerHTML = emptyHTML('code', '🚫 无权访问', `<p class="muted" style="margin:0">查看代码仅对站点管理员开放</p><a class="btn btn-primary btn-sm" href="/" data-link>回首页</a>`); return; }
+  if (!isAdmin()) { $('#adminCodeBox').innerHTML = emptyHTML('code', '无权访问', `<p class="muted" style="margin:0">查看代码仅对站点管理员开放</p><a class="btn btn-primary btn-sm" href="/" data-link>回首页</a>`); return; }
   const isDev = state.me.role === 'developer';
   const canEdit = isDev || !!(state.me.admin_permissions && state.me.admin_permissions.edit_code);
-  const modeTag = isDev ? '<span class="badge badge-code-edit">🛠 可编辑 · 直部署</span>'
-    : canEdit ? '<span class="badge badge-code-edit">✏️ 可编辑 · 提交审批</span>'
-    : '<span class="badge badge-code-ro">👁 只读查看</span>';
+  const modeTag = isDev ? '<span class="badge badge-code-edit">可编辑 · 直部署</span>'
+    : canEdit ? '<span class="badge badge-code-edit">可编辑 · 提交审批</span>'
+    : '<span class="badge badge-code-ro">只读查看</span>';
   const modeDesc = isDev ? '你是开发者，可直接编辑并<span class="gold">即刻部署</span>。'
     : canEdit ? '你被授予「编辑并提交代码」权限：改动会提交给开发者审批，通过后会自动部署。'
     : '你当前仅有<b>查看源码</b>权限，只能浏览，不能编辑。如需编辑，请让开发者在「用户 → 权限设置」中为你勾选 <b>编辑并提交代码</b>。';
   const box = $('#adminCodeBox');
   box.innerHTML = `
-    <h1 class="clip-title">💻 查看代码 ${modeTag}</h1>
+    <h1 class="clip-title">查看代码 ${modeTag}</h1>
     <p class="muted">浏览 <b>yanzien/mdqp</b> 全部源码（实时来自 GitHub）。${modeDesc}</p>
     <div class="code-tabs">
-      <button class="code-tab active" data-tab="browse">📂 代码浏览</button>
-      <button class="code-tab" data-tab="review">📝 审批队列</button>
+      <button class="code-tab active" data-tab="browse">代码浏览</button>
+      <button class="code-tab" data-tab="review">审批队列</button>
     </div>
     <div id="codeBrowse" class="code-layout">
       <div class="code-list-pane">
-        <input id="codeSearch" class="input" placeholder="🔍 搜索文件…" style="margin-bottom:8px">
+        <input id="codeSearch" class="input" placeholder="搜索文件…" style="margin-bottom:8px">
         <div id="codeFileList" class="code-filelist"><div class="muted">加载中…</div></div>
       </div>
       <div class="code-main-pane">
@@ -5329,7 +5461,7 @@ async function loadCodeTree() {
   const list = $('#codeFileList'); list.innerHTML = '<div class="muted">加载文件树…</div>';
   const { ok, data } = await api('/api/admin/code/tree');
   if (!ok) {
-    if (data?.error === 'forbidden') list.innerHTML = '<div class="code-noperm">🚫 你没有被授予「查看代码」权限。<br>请让开发者在「管理后台 → 用户 → 权限设置」中为你勾选 <b>查看源码/编辑代码</b>。</div>';
+    if (data?.error === 'forbidden') list.innerHTML = '<div class="code-noperm">你没有被授予「查看代码」权限。<br>请让开发者在「管理后台 → 用户 → 权限设置」中为你勾选 <b>查看源码/编辑代码</b>。</div>';
     else list.innerHTML = '<div class="muted">加载失败：' + esc(data?.message || data?.error || '未知错误') + '</div>';
     return;
   }
@@ -5363,10 +5495,10 @@ function renderCodeViewer() {
   tb.innerHTML = `
     <span class="code-path">${esc(cur.path)}</span>
     <span class="muted">${cur.content.length} 字符</span>
-    ${!canEdit && !state.codeEditing ? '<span class="badge badge-code-ro code-ro-tag">👁 只读</span>' : ''}
+    ${!canEdit && !state.codeEditing ? '<span class="badge badge-code-ro code-ro-tag">只读</span>' : ''}
     <span class="code-actions">
-      ${state.codeEditing ? '' : (canEdit ? '<button class="btn btn-sm" id="codeEditBtn">✏️ 编辑</button>' : '')}
-      ${state.codeEditing ? '<button class="btn btn-sm" id="codePreviewBtn">👁 本地预览</button><button class="btn btn-sm btn-primary" id="codeSaveBtn">' + (isDev ? '🚀 直接部署' : '📨 提交审批') + '</button><button class="btn btn-sm btn-ghost" id="codeCancelBtn">取消</button>' : ''}
+      ${state.codeEditing ? '' : (canEdit ? '<button class="btn btn-sm" id="codeEditBtn">编辑</button>' : '')}
+      ${state.codeEditing ? '<button class="btn btn-sm" id="codePreviewBtn">本地预览</button><button class="btn btn-sm btn-primary" id="codeSaveBtn">' + (isDev ? '直接部署' : '提交审批') + '</button><button class="btn btn-sm btn-ghost" id="codeCancelBtn">取消</button>' : ''}
     </span>`;
   const view = $('#codeView');
   if (state.codeEditing) {
@@ -5416,9 +5548,9 @@ async function loadCodeReview() {
   const { ok, data } = await api('/api/admin/code/requests');
   if (!ok) { box.innerHTML = '<div class="muted">加载失败：' + esc(data?.message || data?.error || '') + '</div>'; return; }
   const list = data.requests || [];
-  if (!list.length) { box.innerHTML = '<div class="muted">📭 暂无待审批的代码改动。</div>'; return; }
+  if (!list.length) { box.innerHTML = '<div class="muted">暂无待审批的代码改动。</div>'; return; }
   const label = { pending: '待审批', approved: '已通过·已部署', rejected: '已驳回' };
-  box.innerHTML = '<h2 class="clip-title" style="font-size:1.2em">📝 审批队列（' + list.length + '）</h2>' + list.map((r) => `
+  box.innerHTML = '<h2 class="clip-title" style="font-size:1.2em">审批队列（' + list.length + '）</h2>' + list.map((r) => `
     <div class="ccr-item" data-id="${r.id}">
       <div class="ccr-head">
         <span class="badge ${r.status === 'pending' ? 'badge-collab' : r.status === 'approved' ? 'badge-lock' : 'badge-ghost'}">${label[r.status] || r.status}</span>
@@ -5426,7 +5558,7 @@ async function loadCodeReview() {
         <span class="muted">${esc(r.author_name || '匿名')} · ${esc(timeAgo(r.updated_at))}</span>
       </div>
       ${r.admin_note ? `<div class="muted">处理备注：${esc(r.admin_note)}</div>` : ''}
-      <div class="ccr-actions"><button class="btn btn-sm" data-diff="${r.id}">🔍 查看改动</button></div>
+      <div class="ccr-actions"><button class="btn btn-sm" data-diff="${r.id}">查看改动</button></div>
     </div>`).join('');
   $$('#codeReview [data-diff]').forEach((b) => b.onclick = () => openDiffModal(b.dataset.diff));
 }
@@ -5438,7 +5570,7 @@ async function openDiffModal(id) {
   const diff = diffLines(current, proposed);
   const diffHtml = diff.map((d) => `<div class="diff-line diff-${d.t}">${d.t === 'del' ? '-' : d.t === 'add' ? '+' : ' '} ${esc(d.x)}</div>`).join('');
   const isDev = state.me.role === 'developer';
-  const m = openModal('🔍 改动对比 #' + id, `
+  const m = openModal('改动对比 #' + id, `
     <div class="diff-box">${diffHtml || '<div class="muted">无差异</div>'}</div>
     <label class="fb-label" style="margin-top:12px">最终内容（开发者可在此修改后通过，即「酌情采纳」）<span class="muted">提交审批的内容如下，可直接编辑</span>
       <textarea id="diffFinal" class="code-editor" style="min-height:160px" spellcheck="false">${esc(proposed)}</textarea>
@@ -5446,8 +5578,8 @@ async function openDiffModal(id) {
   `);
   if (isDev) {
     m.foot.innerHTML = `
-      <button class="btn btn-ghost" id="diffReject">🚫 不允许（驳回）</button>
-      <button class="btn btn-primary" id="diffApprove">✅ 通过并部署</button>`;
+      <button class="btn btn-ghost" id="diffReject">不允许（驳回）</button>
+      <button class="btn btn-primary" id="diffApprove">通过并部署</button>`;
     $('#diffApprove').onclick = async () => {
       const finalContent = $('#diffFinal').value;
       const { ok: ok2, data: d2 } = await api('/api/admin/code/request/' + id, { method: 'PATCH', body: JSON.stringify({ status: 'approved', final_content: finalContent, admin_note: '' }) });
@@ -5683,7 +5815,7 @@ function setAuthMode(mode) {
   const login = mode === 'login';
   $('#authTabLogin')?.classList.toggle('active', login);
   $('#authTabRegister')?.classList.toggle('active', !login);
-  const t = $('#authTitle'); if (t) t.textContent = login ? '🔐 登录 mdqp' : '📝 注册 mdqp';
+  const t = $('#authTitle'); if (t) t.textContent = login ? '登录 mdqp' : '注册 mdqp';
   const s = $('#authSubmit'); if (s) s.textContent = login ? '登录' : '注册并登录';
   const p = $('#authPassword'); if (p) p.setAttribute('autocomplete', login ? 'current-password' : 'new-password');
 }
@@ -5762,7 +5894,7 @@ async function submitSetPassword(e) {
   if (state.me) state.me.has_password = true;
   hidePwGuide();
   if (err) { err.classList.add('hidden'); err.textContent = ''; }
-  if (suc) { suc.textContent = '✅ 密码已保存'; suc.style.color = 'var(--primary)'; }
+  if (suc) { suc.textContent = '密码已保存'; suc.style.color = 'var(--primary)'; }
   toast('密码已设置，cpoauth 宕机时也能登录');
   setTimeout(() => { closeSetPwModal(); render(); }, 900);
 }
@@ -6182,8 +6314,8 @@ function updateChatNotifyBtn() {
   b.title = p === 'granted' ? '桌面通知已开启' : (p === 'denied' ? '通知被浏览器阻止' : '点击开启桌面通知');
   if (!hint) return;
   if (p === 'granted') hint.classList.add('hidden');
-  else if (p === 'denied') { hint.innerHTML = '🔕 通知已被浏览器阻止：点地址栏左侧的 🔒 / ⓘ 图标 → 通知 → 允许。'; hint.classList.remove('hidden'); }
-  else { hint.innerHTML = '🔔 点右侧铃铛开启桌面通知，新消息会弹提醒。'; hint.classList.remove('hidden'); }
+  else if (p === 'denied') { hint.innerHTML = '通知已被浏览器阻止：点地址栏左侧的 🔒 / ⓘ 图标 → 通知 → 允许。'; hint.classList.remove('hidden'); }
+  else { hint.innerHTML = '点右侧铃铛开启桌面通知，新消息会弹提醒。'; hint.classList.remove('hidden'); }
 }
 
 /** manual=true 表示用户主动点击（用于给出 toast 反馈） */
@@ -6249,11 +6381,11 @@ function checkChatNotices(list) {
 /** 超长消息：弹窗提醒改用剪贴板，并提供一键跳 /new */
 function openChatTooLongModal(text, n) {
   const m = chatModalOpen(`
-    <h3>✂️ 消息太长啦</h3>
+    <h3>消息太长啦</h3>
     <p class="muted" style="margin:6px 0 10px">本条约 <b>${n}</b> 等效字符，超过单条上限 <b>${CHAT_MAX}</b>。聊天不支持这么长的内容 —— 把它存成剪贴板，再把链接发出去即可。</p>
     <div class="chat-long-actions">
       <button class="btn btn-primary" id="ctNew">＋ 去新建剪贴板</button>
-      <button class="btn" id="ctCopy">📋 复制内容</button>
+      <button class="btn" id="ctCopy">复制内容</button>
       <button class="btn btn-ghost" id="ctCancel">取消</button>
     </div>`);
   m.querySelector('#ctNew').onclick = () => {
@@ -6275,7 +6407,7 @@ async function renderChat() {
   showView('chat');
   if (window.__chatTimer) { clearInterval(window.__chatTimer); window.__chatTimer = null; }
   if (!state.me || state.me.type !== 'user') {
-    document.getElementById('chatRoot').innerHTML = '<div class="chat-login"><div class="chat-empty-illo">🔒</div><p>聊天功能需要登录后使用</p><button class="btn btn-primary" id="chatLogin">🔑 登录</button></div>';
+    document.getElementById('chatRoot').innerHTML = '<div class="chat-login"><div class="chat-empty-illo">🔒</div><p>聊天功能需要登录后使用</p><button class="btn btn-primary" id="chatLogin">登录</button></div>';
     const b = document.getElementById('chatLogin'); if (b) b.onclick = () => openAuthModal('login');
     return;
   }
@@ -6285,7 +6417,7 @@ async function renderChat() {
     <div class="chat-layout" id="chatLayout">
       <aside class="chat-sidebar">
         <div class="chat-sidebar-head">
-          <div class="chat-search"><input id="chatSearch" class="input input-sm" placeholder="🔍 搜索会话 / 用户名 / UID"></div>
+          <div class="chat-search"><input id="chatSearch" class="input input-sm" placeholder="搜索会话 / 用户名 / UID"></div>
           <button class="icon-btn" id="chatNotifBtn" title="桌面通知">🔔</button>
           <button class="btn btn-sm btn-primary" id="chatNewSingle" title="发起私聊">＋私聊</button>
           <button class="btn btn-sm" id="chatNewGroup" title="新建群聊">＋群聊</button>
@@ -6393,7 +6525,7 @@ function renderChatMainSkeleton(conv) {
   // v4.29：群管理入口（群成员都能打开——查成员/邀请链接；管理员可审核与设管理员）
   const groupManageBtn = isGroup ? '<button class="icon-btn" id="chatManageBtn" title="群管理">👥</button>' : '';
   const announceBar = (conv && conv.announcement)
-    ? `<div class="chat-announce" id="chatAnnounce">📌 ${esc(conv.announcement)}</div>`
+    ? `<div class="chat-announce" id="chatAnnounce">${esc(conv.announcement)}</div>`
     : '';
   return `
     <div class="chat-head">
@@ -6507,7 +6639,7 @@ function renderChatAttachPreview() {
   const a = chatState.pendingAttach;
   if (!a) { el.classList.add('hidden'); el.innerHTML = ''; return; }
   el.classList.remove('hidden');
-  el.innerHTML = `<span class="attach-chip">📎 ${esc(a.name)} <button class="x" id="chatAttachX" title="移除">✕</button></span>`;
+  el.innerHTML = `<span class="attach-chip">${esc(a.name)} <button class="x" id="chatAttachX" title="移除">✕</button></span>`;
   const x = document.getElementById('chatAttachX'); if (x) x.onclick = () => { chatState.pendingAttach = null; renderChatAttachPreview(); };
 }
 
@@ -6544,7 +6676,7 @@ function openChatMentionPicker(conv) {
 
 function openAnnounceModal(conv) {
   const cur = conv.announcement || '';
-  const m = openModal('📌 群公告 · ' + (conv.name || '群聊'), `<textarea id="annInput" class="input" rows="4" placeholder="写点什么告诉大家…" style="width:100%">${esc(cur)}</textarea>`);
+  const m = openModal('群公告 · ' + (conv.name || '群聊'), `<textarea id="annInput" class="input" rows="4" placeholder="写点什么告诉大家…" style="width:100%">${esc(cur)}</textarea>`);
   m.foot.innerHTML = `<button class="btn btn-sm" id="annCancel">取消</button><button class="btn btn-sm btn-primary" id="annSave">保存</button>`;
   m.foot.querySelector('#annCancel').onclick = closeModal;
   m.foot.querySelector('#annSave').onclick = async () => {
@@ -6557,14 +6689,14 @@ function openAnnounceModal(conv) {
     const head = document.querySelector('.chat-head');
     if (head && conv.announcement) {
       const ex = document.getElementById('chatAnnounce');
-      if (!ex) { const d = document.createElement('div'); d.className = 'chat-announce'; d.id = 'chatAnnounce'; d.textContent = '📌 ' + conv.announcement; head.insertAdjacentElement('afterend', d); }
+      if (!ex) { const d = document.createElement('div'); d.className = 'chat-announce'; d.id = 'chatAnnounce'; d.textContent = '' + conv.announcement; head.insertAdjacentElement('afterend', d); }
     }
   };
 }
 
 function openGroupAvatarModal(conv) {
   const cur = conv.avatar || '';
-  const m = openModal('🖼 群头像 · ' + (conv.name || '群聊'), `<p class="muted">粘贴图片 URL（建议正方形）：</p><input id="avInput" class="input input-sm" style="width:100%" placeholder="https://…" value="${esc(cur)}">`);
+  const m = openModal('群头像 · ' + (conv.name || '群聊'), `<p class="muted">粘贴图片 URL（建议正方形）：</p><input id="avInput" class="input input-sm" style="width:100%" placeholder="https://…" value="${esc(cur)}">`);
   m.foot.innerHTML = `<button class="btn btn-sm" id="avCancel">取消</button><button class="btn btn-sm btn-primary" id="avSave">保存</button>`;
   m.foot.querySelector('#avCancel').onclick = closeModal;
   m.foot.querySelector('#avSave').onclick = async () => {
@@ -6625,7 +6757,7 @@ function renderChatMessages(opts) {
     // 附件
     let attach = '';
     if (m.attach_type === 'image') attach = `<a href="/api/chat/files/${esc(m.attach_id)}" target="_blank" rel="noopener"><img class="chat-att-img" src="/api/chat/files/${esc(m.attach_id)}" alt="图片"></a>`;
-    else if (m.attach_type === 'file') attach = `<a class="chat-att-file" href="/api/chat/files/${esc(m.attach_id)}" target="_blank" rel="noopener" download>📎 下载附件</a>`;
+    else if (m.attach_type === 'file') attach = `<a class="chat-att-file" href="/api/chat/files/${esc(m.attach_id)}" target="_blank" rel="noopener" download>下载附件</a>`;
     const mentionMe = isGroup && Array.isArray(m.mentions) && meId && m.mentions.map(String).includes(String(meId));
     // 2 分钟内自己的消息可撤回；任意消息可引用
     let recall = '';
@@ -6808,7 +6940,7 @@ async function openGroupManageModal(conv) {
       <td style="white-space:nowrap"><button class="btn btn-sm btn-primary" data-okreq="${q.id}">通过</button> <button class="btn btn-sm" data-noreq="${q.id}">拒绝</button></td>
     </tr>`).join('');
 
-  const m = openModal('👥 群管理 · ' + (d.conv.name || '群聊'), `
+  const m = openModal('群管理 · ' + (d.conv.name || '群聊'), `
     <div class="gm-sec">
       <div class="field-label">加入方式</div>
       <label style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><input type="radio" name="jm" value="open"${d.conv.join_mode !== 'approval' ? ' checked' : ''}> 自由加入（任何人凭链接直接进）</label>
@@ -6898,7 +7030,7 @@ async function handleChatJoinRoute(code) {
 
 async function openChatSearchModal() {
   const m = chatModalOpen(`
-    <h3>💬 发起私聊</h3>
+    <h3>发起私聊</h3>
     <input id="csInput" class="input" placeholder="输入用户名或用户 ID 搜索" autocomplete="off">
     <div id="csResults" class="chat-pick-list"></div>`);
   const input = m.querySelector('#csInput'); input.focus();
@@ -6920,11 +7052,11 @@ async function startSingleChat(uid) {
 
 async function openCreateGroupModal() {
   const m = chatModalOpen(`
-    <h3>👥 新建群聊</h3>
+    <h3>新建群聊</h3>
     <label class="field-label">群名称</label>
     <input id="cgName" class="input" maxlength="40" placeholder="给群起个名字">
     <label class="field-label">添加成员（默认显示最近聊过的用户，可搜索）</label>
-    <input id="cgSearch" class="input input-sm" placeholder="🔍 搜索用户名 / ID">
+    <input id="cgSearch" class="input input-sm" placeholder="搜索用户名 / ID">
     <div id="cgList" class="chat-pick-list"></div>
     <div class="chat-modal-foot"><button class="btn btn-ghost" id="cgCancel">取消</button><button class="btn btn-primary" id="cgCreate">创建群聊</button></div>`);
   const selected = new Set();
@@ -6949,8 +7081,8 @@ async function openCreateGroupModal() {
 
 async function openAddMembersModal(convId) {
   const m = chatModalOpen(`
-    <h3>👥 拉人进群</h3>
-    <input id="amSearch" class="input input-sm" placeholder="🔍 搜索用户名 / ID（默认显示最近聊过的用户）">
+    <h3>拉人进群</h3>
+    <input id="amSearch" class="input input-sm" placeholder="搜索用户名 / ID（默认显示最近聊过的用户）">
     <div id="amList" class="chat-pick-list"></div>
     <div class="chat-modal-foot"><button class="btn btn-ghost" id="amCancel">取消</button><button class="btn btn-primary" id="amAdd">确认拉入</button></div>`);
   const selected = new Set();
