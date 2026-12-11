@@ -42,9 +42,9 @@
       + '<p style="font-size:14px;line-height:1.9;color:#c9cdd8;margin:0 0 14px">检测到当前使用的是 <b>' + name + '</b>。本站使用了现代网页技术，'
       + '在此内核下页面会显示不全甚至一片空白——这不是网络问题。</p>'
       + '<p style="font-size:14px;line-height:1.9;color:#c9cdd8;margin:0 0 14px">请安装下方任一浏览器后重新打开本页（两个都是 Firefox，国内镜像下载更快）：</p>'
-      + '<a href="' + MIRROR + '" target="_blank" rel="noopener" style="display:block;margin:10px auto;padding:12px 18px;max-width:400px;background:#4f6ef7;color:#fff;text-decoration:none;font-size:15px;border-radius:6px">⬇ 腾讯软件中心镜像（国内推荐 · Win7+）</a>'
-      + '<a href="' + OFFICIAL + '" target="_blank" rel="noopener" style="display:block;margin:10px auto;padding:12px 18px;max-width:400px;background:#2f9e6f;color:#fff;text-decoration:none;font-size:15px;border-radius:6px">⬇ Firefox 官方下载</a>'
-      + '<button type="button" onclick="try{window.__openLegacyTab(window.__LEGACY_NAME)}catch(e){}" style="display:block;margin:14px auto 0;padding:10px 18px;max-width:400px;width:100%;background:#33343a;color:#e8eaf0;border:1px solid #55565c;border-radius:6px;font-size:14px;cursor:pointer">📄 在新标签页打开纯文本备用方案</button>'
+      + '<a href="' + MIRROR + '" target="_blank" rel="noopener" style="display:block;margin:10px auto;padding:12px 18px;max-width:400px;background:#4f6ef7;color:#fff;text-decoration:none;font-size:15px;border-radius:6px">腾讯软件中心镜像（国内推荐 · Win7+）</a>'
+      + '<a href="' + OFFICIAL + '" target="_blank" rel="noopener" style="display:block;margin:10px auto;padding:12px 18px;max-width:400px;background:#2f9e6f;color:#fff;text-decoration:none;font-size:15px;border-radius:6px">Firefox 官方下载</a>'
+      + '<button type="button" onclick="try{window.__openLegacyTab(window.__LEGACY_NAME)}catch(e){}" style="display:block;margin:14px auto 0;padding:10px 18px;max-width:400px;width:100%;background:#33343a;color:#e8eaf0;border:1px solid #55565c;border-radius:6px;font-size:14px;cursor:pointer">在新标签页打开纯文本备用方案</button>'
       + '<p style="margin-top:22px;font-size:12px;color:#7d8595;word-break:break-all">当前内核标识：' + ua + '</p>'
       + '</div>';
     if (document.body) { document.body.insertBefore(box, document.body.firstChild); }
@@ -228,6 +228,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/redesign.css">
 <link rel="stylesheet" href="/responsive.css">
+<link rel="stylesheet" href="/polish.css">
 <link rel="stylesheet" href="/vendor/katex/katex.min.css">
 <script src="/vendor/marked.min.js"></script>
 <script src="/vendor/purify.min.js"></script>
@@ -276,7 +277,7 @@
   <!-- ========== 顶栏 ========== -->
   <header class="topbar">
     <div class="topbar-left">
-      <button class="icon-btn menu-toggle" id="menuToggle" title="菜单" aria-label="菜单">☰</button>
+      <button class="icon-btn menu-toggle" id="menuToggle" title="菜单" aria-label="菜单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div class="topbar-center">
       <button class="search-trigger" id="cmdkTrigger" title="搜索 / 命令面板 (⌘K)" aria-label="搜索">
@@ -284,8 +285,8 @@
       </button>
     </div>
     <div class="topbar-actions">
-      <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">🌙</button>
-      <button class="icon-btn notif-bell hidden" id="notifBell" title="通知" aria-label="通知">🔔<span class="notif-badge hidden" id="notifBadge">0</span></button>
+      <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <button class="icon-btn notif-bell hidden" id="notifBell" title="通知" aria-label="通知"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z"/><path d="M10 21h4"/></svg><span class="notif-badge hidden" id="notifBadge">0</span></button>
       <span id="navAuth"></span>
     </div>
   </header>
@@ -327,12 +328,12 @@
       <div id="announcementBanner" class="announcement-banner hidden"></div>
 
       <div class="list-head">
-        <h2 id="homeListTitle">🌐 公开剪贴板</h2>
+        <h2 id="homeListTitle">公开剪贴板</h2>
         <div class="home-scope hidden" id="homeScope">
-          <button class="scope-btn on" data-scope="public" type="button">🌐 公开</button>
-          <button class="scope-btn" data-scope="mine" type="button">⭐ 我的</button>
+          <button class="scope-btn on" data-scope="public" type="button">公开</button>
+          <button class="scope-btn" data-scope="mine" type="button">我的</button>
         </div>
-        <input id="searchInput" class="input input-sm" placeholder="🔍 搜索标题 / 内容 / 作者">
+        <input id="searchInput" class="input input-sm" placeholder="搜索标题 / 内容 / 作者">
       </div>
       <div id="clipList" class="clip-grid"><div class="skeleton-row"></div><div class="skeleton-row"></div></div>
       <div id="pager" class="pager"></div>
@@ -384,7 +385,7 @@
         <div class="crumb-right">
           <a class="btn btn-ghost btn-sm hidden" id="newBackLink">↩ 返回 oiwb</a>
           <span id="editorIdentity" class="muted"></span>
-          <button class="btn btn-primary" id="saveBtn">💾 发布</button>
+          <button class="btn btn-primary" id="saveBtn">发布</button>
         </div>
       </div>
 
@@ -408,9 +409,9 @@
         <button data-md="table" title="表格">▦</button>
         <button data-md="hr" title="分割线">―</button>
         <span class="tb-sep"></span>
-        <button id="fixerBtn" class="tb-action" title="自动修复 Markdown / LaTeX / KaTeX">🔧 修复</button>
-        <button id="previewToggle" class="tb-toggle">👁 实时预览</button>
-        <button id="tocToggle" class="tb-toggle">📑 目录</button>
+        <button id="fixerBtn" class="tb-action" title="自动修复 Markdown / LaTeX / KaTeX">修复</button>
+        <button id="previewToggle" class="tb-toggle">实时预览</button>
+        <button id="tocToggle" class="tb-toggle">目录</button>
         <span class="tb-count muted" id="charCount">0 字</span>
       </div>
 
@@ -421,7 +422,7 @@
       <div id="edToc" class="toc-panel hidden"></div>
 
       <details class="adv" id="advBox">
-        <summary>⚙️ 高级选项：过期时间 · 密码 · 阅读次数 · 自定义短链</summary>
+        <summary>高级选项：过期时间 · 密码 · 阅读次数 · 自定义短链</summary>
         <div class="adv-grid">
           <label>过期时间
             <select id="edExpiry" class="input input-sm">
@@ -449,6 +450,10 @@
           <label class="check"><input type="checkbox" id="edLoginRequired"> 仅登录用户可查看（登录门禁）</label>
           <label>读者人数上限（按独立访客计，0=不限）
             <input id="edMaxReaders" class="input input-sm" type="number" min="0" placeholder="0 = 不限" value="0">
+          </label>
+          <label>单人每日阅读上限（同一人每天最多读几次，0=不限）
+            <input id="edDailyLimit" class="input input-sm" type="number" min="0" max="1000" placeholder="0 = 不限" value="0">
+            <span class="field-hint" id="edDailyLimitHint" hidden>仅 VIP / 管理员或被授权的用户可用</span>
           </label>
         </div>
       </details>
@@ -480,14 +485,14 @@
       <div id="meHead"></div>
       <div id="meClipsTools" class="meclips-tools hidden">
         <div class="meclips-search-row">
-          <input id="myClipsQ" class="input input-sm" placeholder="🔍 搜索我的全部剪贴板（含私有板）…" autocomplete="off">
+          <input id="myClipsQ" class="input input-sm" placeholder="搜索我的全部剪贴板（含私有板）…" autocomplete="off">
           <select id="myClipsSort" class="input input-sm">
             <option value="updated">最近更新</option>
             <option value="created">最近创建</option>
             <option value="views">最多浏览</option>
             <option value="title">标题 A–Z</option>
           </select>
-          <label class="check myclips-pin-filter"><input type="checkbox" id="myClipsPinned"> ⭐ 只看置顶</label>
+          <label class="check myclips-pin-filter"><input type="checkbox" id="myClipsPinned">只看置顶</label>
         </div>
         <div id="myClipsTagCloud" class="tagcloud hidden"></div>
         <div class="muted" id="myClipsMeta"></div>
@@ -538,7 +543,7 @@
             <path d="M80 28 L90 28 M85 23 L85 33" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".2"/>
           </svg>
         </div>
-        <h2>🤔 找不到这个剪贴板</h2>
+        <h2>找不到这个剪贴板</h2>
         <p class="muted">它可能已被删除、已过期，或者已达到阅读次数上限。</p>
         <a class="btn btn-primary" href="/" data-link>回首页</a>
       </div>
@@ -574,14 +579,14 @@
   <div class="modal-backdrop" id="fixerBackdrop"></div>
   <div class="modal-panel fixer-panel" role="dialog" aria-modal="true" aria-label="自动修复">
     <div class="modal-head">
-      <h3>🔧 Markdown / LaTeX / KaTeX 自动修复</h3>
+      <h3>Markdown / LaTeX / KaTeX 自动修复</h3>
       <button class="modal-close" id="fixerClose" aria-label="关闭">✕</button>
     </div>
     <p class="muted" style="margin:6px 0 10px">粘贴有问题的 Markdown / LaTeX / KaTeX，点「修复」会尽量自动补全未闭合的符号并校验公式语法。结果可复制或填回编辑器。</p>
     <textarea id="fixerInput" class="fixer-input" placeholder="在此粘贴需要修复的内容…"></textarea>
     <div class="fixer-actions">
-      <button class="btn btn-sm btn-primary" id="fixerRun">🛠 修复</button>
-      <button class="btn btn-sm" id="fixerToEditor">⬇ 填入编辑器</button>
+      <button class="btn btn-sm btn-primary" id="fixerRun">修复</button>
+      <button class="btn btn-sm" id="fixerToEditor">填入编辑器</button>
       <button class="btn btn-sm btn-ghost" id="fixerCopy">复制结果</button>
     </div>
     <div id="fixerChanges" class="fixer-changes hidden"></div>
@@ -593,14 +598,14 @@
 <div class="modal-overlay hidden" id="authModal">
   <div class="modal auth-modal" role="dialog" aria-modal="true" aria-label="登录或注册">
     <div class="modal-head">
-      <h3 id="authTitle">🔐 登录 mdqp</h3>
+      <h3 id="authTitle">登录 mdqp</h3>
       <button class="modal-close" id="authClose" aria-label="关闭">✕</button>
     </div>
     <div class="modal-body auth-body">
       <img class="auth-logo" src="/mdqp-logo-horizontal.svg" alt="mdqp">
       <div id="authBanner" class="auth-banner hidden"></div>
 
-      <a class="btn btn-primary btn-block" id="authCpoauthBtn" href="/api/auth/login">🔑 用 cpoauth 账号登录</a>
+      <a class="btn btn-primary btn-block" id="authCpoauthBtn" href="/api/auth/login">用 cpoauth 账号登录</a>
       <p class="auth-cpoauth-desc">cpoauth 是竞赛账号统一登录：一键同步你的 <b>洛谷 / Codeforces / AtCoder</b> 等绑定账号，免密码登录。没有 cpoauth 也能用账号密码登录或注册。</p>
       <div class="auth-divider"><span>或用账号密码</span></div>
 
@@ -616,7 +621,7 @@
         <button class="btn btn-primary btn-block" id="authSubmit" type="submit">登录</button>
       </form>
       <p class="auth-hint">密码登录是 <b>cpoauth 的备用方案</b>：即使第三方登录服务器宕机，你也能凭账号密码进入。</p>
-      <p class="auth-hint">第一次用？查看 <a href="/c/loginhelp" target="_blank" rel="noopener">📖 图文注册 / 登录指南</a>（cpoauth 绑定步骤、常见问题）。</p>
+      <p class="auth-hint">第一次用？查看 <a href="/c/loginhelp" target="_blank" rel="noopener">图文注册 / 登录指南</a>（cpoauth 绑定步骤、常见问题）。</p>
     </div>
   </div>
 </div>
@@ -625,7 +630,7 @@
 <div class="modal-overlay hidden" id="setPwModal">
   <div class="modal auth-modal" role="dialog" aria-modal="true" aria-label="设置登录密码">
     <div class="modal-head">
-      <h3>🔒 设置登录密码</h3>
+      <h3>设置登录密码</h3>
       <button class="modal-close" id="setPwClose" aria-label="关闭">✕</button>
     </div>
     <div class="modal-body auth-body">
@@ -671,7 +676,7 @@
 <div class="modal-overlay hidden" id="settingsModal">
   <div class="modal settings-modal" role="dialog" aria-modal="true" aria-label="设置">
     <div class="modal-head">
-      <h3>⚙️ 设置</h3>
+      <h3>设置</h3>
       <button class="modal-close" id="settingsClose" aria-label="关闭">✕</button>
     </div>
     <div class="modal-body">
@@ -688,7 +693,7 @@
             <div class="avatar-actions">
               <input id="setAvatarUrl" class="input input-sm" style="flex:1;min-width:140px" placeholder="粘贴头像图片 URL（http/https）">
               <button class="btn btn-sm btn-ghost" id="setAvatarUrlBtn" type="button">使用</button>
-              <button class="btn btn-sm btn-ghost" id="setAvatarEmojiBtn" type="button">😀 选预设</button>
+              <button class="btn btn-sm btn-ghost" id="setAvatarEmojiBtn" type="button">选预设</button>
               <button class="btn btn-sm btn-ghost" id="setAvatarClear" type="button">清除</button>
             </div>
             <div id="setEmojiRow" class="emoji-row hidden"></div>
@@ -706,7 +711,7 @@
           <option value="light">浅色</option>
           <option value="dark">深色</option>
         </select>
-        <label class="field-label">🎭 伪装模式（上课用，仅本机生效）</label>
+        <label class="field-label">伪装模式（上课用，仅本机生效）</label>
         <label class="switch-row"><input type="checkbox" id="setDisguise"> 开启后，浏览器标签的标题与图标会变成你设定的样子（关掉即恢复真实外观）</label>
         <label class="field-label">标签页标题</label>
         <input id="setDisguiseTitle" class="input" maxlength="40" placeholder="例如：Virtual Judge">
@@ -728,23 +733,23 @@
       </div>
       <div class="settings-pane hidden" id="setPaneSecurity">
         <div class="sec-row">
-          <div class="sec-info"><b>🔒 登录密码</b><span class="muted" id="secPwText"></span></div>
+          <div class="sec-info"><b>登录密码</b><span class="muted" id="secPwText"></span></div>
           <button class="btn btn-sm" id="secSetPw">设置 / 修改</button>
         </div>
         <div class="sec-row">
-          <div class="sec-info"><b>🔗 cpoauth 绑定</b><span class="muted" id="secCpText"></span></div>
+          <div class="sec-info"><b>cpoauth 绑定</b><span class="muted" id="secCpText"></span></div>
           <button class="btn btn-sm" id="secBind">去绑定</button>
         </div>
         <div class="sec-row">
-          <div class="sec-info"><b>📧 邮箱</b><span class="muted" id="secEmailText"></span></div>
+          <div class="sec-info"><b>邮箱</b><span class="muted" id="secEmailText"></span></div>
           <span class="muted">来自 cpoauth</span>
         </div>
         <div class="sec-row">
-          <div class="sec-info"><b>📊 我的来源</b><span class="muted" id="secSourceText"></span></div>
+          <div class="sec-info"><b>我的来源</b><span class="muted" id="secSourceText"></span></div>
           <button class="btn btn-sm" id="secSourceEdit">修改</button>
         </div>
         <div class="sec-row sec-row-col">
-          <div class="sec-info"><b>🛡 信任等级</b><span class="muted" id="secTlText"></span></div>
+          <div class="sec-info"><b>信任等级</b><span class="muted" id="secTlText"></span></div>
           <div class="sec-tl-progress" id="secTlProgress"></div>
         </div>
         <button class="btn btn-ghost btn-block" id="secLogout">退出登录</button>
@@ -770,10 +775,10 @@
       <p class="muted err-tip">这些都是本地可读的技术信息，<b>只有你点「反馈给站长」并确认后才会提交</b>。</p>
     </div>
     <div class="modal-foot err-foot">
-      <button class="btn btn-ghost" id="errCopy">📋 复制详情</button>
+      <button class="btn btn-ghost" id="errCopy">复制详情</button>
       <span class="err-foot-spacer"></span>
       <button class="btn" id="errDismiss">知道了</button>
-      <button class="btn btn-primary" id="errReport">🐞 反馈给站长</button>
+      <button class="btn btn-primary" id="errReport">反馈给站长</button>
     </div>
   </div>
 </div>
@@ -812,22 +817,22 @@
   var LEGACY_URL = '/legacy';
   try { LEGACY_URL = '/legacy?name=' + encodeURIComponent(browserName()); } catch (e) {}
   var BAD_HTML = '<p>当前浏览器可能无法正常显示本站功能（如剪贴板、登录等）。建议下载新版浏览器，以获得完整体验：</p>'
-    + '<a class="btn btn-primary btn-block" href="https://pc.qq.com/detail/1/detail_321.html" target="_blank" rel="noopener">⬇ 下载 Firefox 新版（腾讯软件中心镜像 · 国内推荐）</a>'
-    + '<a class="btn btn-primary btn-block" href="https://www.firefox.com/zh-CN/download/all/desktop-release/win64/zh-CN/" target="_blank" rel="noopener">⬇ 下载 Firefox 新版（官方网站）</a>'
-    + '<a class="btn btn-block" href="' + LEGACY_URL + '" target="_blank" rel="noopener" style="background:#33343a;border-color:#55565c;color:#e8eaf0;margin-top:8px">📄 兼容plus · 轻量备用页（极旧浏览器可用）</a>'
+    + '<a class="btn btn-primary btn-block" href="https://pc.qq.com/detail/1/detail_321.html" target="_blank" rel="noopener">下载 Firefox 新版（腾讯软件中心镜像 · 国内推荐）</a>'
+    + '<a class="btn btn-primary btn-block" href="https://www.firefox.com/zh-CN/download/all/desktop-release/win64/zh-CN/" target="_blank" rel="noopener">下载 Firefox 新版（官方网站）</a>'
+    + '<a class="btn btn-block" href="' + LEGACY_URL + '" target="_blank" rel="noopener" style="background:#33343a;border-color:#55565c;color:#e8eaf0;margin-top:8px">兼容plus · 轻量备用页（极旧浏览器可用）</a>'
     + '<p class="auth-hint">若暂时无法更新，基础浏览仍可使用，但部分高级功能可能受限。本站适配的最低版本参考：Chrome 60+ / Firefox 55+ / Safari 11+ / Edge（Chromium 版）。</p>';
-  var OK_HTML = '<p>✅ <b>当前浏览器兼容良好</b>，本站全部功能均可正常使用。</p>'
+  var OK_HTML = '<p><b>当前浏览器兼容良好</b>，本站全部功能均可正常使用。</p>'
     + '<p class="auth-hint">检测到的环境：<span id="compatUa"></span><br>本站适配的最低版本参考：Chrome 60+ / Firefox 55+ / Safari 11+ / Edge（Chromium 版）。</p>'
     + '<p class="auth-hint" style="margin-top:12px">以防万一（换台老机器 / 其他设备遇到问题），可提前备好新版浏览器：</p>'
-    + '<a class="btn btn-primary btn-block" href="https://pc.qq.com/detail/1/detail_321.html" target="_blank" rel="noopener">⬇ 下载 Firefox 新版（腾讯软件中心镜像 · 国内推荐）</a>'
-    + '<a class="btn btn-primary btn-block" href="https://www.firefox.com/zh-CN/download/all/desktop-release/win64/zh-CN/" target="_blank" rel="noopener">⬇ 下载 Firefox 新版（官方网站）</a>';
+    + '<a class="btn btn-primary btn-block" href="https://pc.qq.com/detail/1/detail_321.html" target="_blank" rel="noopener">下载 Firefox 新版（腾讯软件中心镜像 · 国内推荐）</a>'
+    + '<a class="btn btn-primary btn-block" href="https://www.firefox.com/zh-CN/download/all/desktop-release/win64/zh-CN/" target="_blank" rel="noopener">下载 Firefox 新版（官方网站）</a>';
   /** 填充弹窗并显示（旧浏览器警告 / 兼容良好 两种状态） */
   function showCompat() {
     var r = legacy();
     var t = document.getElementById('legacyTitle'), b = document.getElementById('legacyBody');
     if (!t || !b) return;
     if (r) { t.textContent = '⚠️ 你的浏览器版本过低'; b.innerHTML = BAD_HTML; }
-    else { t.textContent = '🧭 浏览器兼容性'; b.innerHTML = OK_HTML; var u = document.getElementById('compatUa'); if (u) u.textContent = browserName(); }
+    else { t.textContent = '浏览器兼容性'; b.innerHTML = OK_HTML; var u = document.getElementById('compatUa'); if (u) u.textContent = browserName(); }
     var o = document.getElementById('legacyOverlay');
     if (o) { o.classList.remove('hidden'); o.classList.add('show'); }
   }
@@ -867,8 +872,8 @@
 <!-- ========== v4.16.0 阅读模式（全屏纯净阅读） ========== -->
 <div id="readOverlay" class="read-overlay" aria-hidden="true">
   <div class="read-topbar">
-    <button class="read-btn read-close" id="readCloseBtn" title="退出阅读（Esc）">✕ 退出</button>
-    <button class="read-btn" id="readTocBtn" title="目录">📑 目录</button>
+    <button class="read-btn read-close" id="readCloseBtn" title="退出阅读（Esc）">退出</button>
+    <button class="read-btn" id="readTocBtn" title="目录">目录</button>
   </div>
   <div class="read-scroll" id="readScroll">
     <article class="read-article">
