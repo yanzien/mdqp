@@ -1,1 +1,29 @@
-{"name":"mdqp","version":"3.0.0","private":true,"scripts":{"dev":"wrangler dev","deploy":"wrangler deploy","pages:build":"node scripts/build-pages.mjs","cf:db-create":"wrangler d1 create mdqp-db","db:init":"wrangler d1 execute mdqp-db --local --file=database_init.sql","db:init:remote":"wrangler d1 execute mdqp-db --remote --file=database_init.sql"},"dependencies":{"hono":"^4.13.3"},"devDependencies":{"@cloudflare/workers-types":"^5.20260820.1","esbuild":"^0.25.0","wrangler":"^4.125.0"}}
+{
+  "name": "mdqp",
+  "version": "4.37.1",
+  "private": true,
+  "description": "Markdown 云剪贴板 — Cloudflare Pages + D1 + KV 单 Worker 应用",
+  "scripts": {
+    "build": "node scripts/build-pages.mjs",
+    "dev": "npm run build && wrangler pages dev pages-build --compatibility-date=2024-11-01",
+    "deploy": "npm run build && wrangler pages deploy pages-build",
+    "deploy:prod": "npm run build && wrangler pages deploy pages-build --project-name mdqp --commit-dirty=true --skip-caching",
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "docs:check": "node scripts/sync-docs.mjs --check",
+    "smoke": "node scripts/smoke.mjs",
+    "test:local": "node test_local.mjs",
+    "db:create": "wrangler d1 create mdqp-db",
+    "db:init:local": "wrangler d1 execute mdqp-db --local --file=database_init.sql",
+    "db:init:remote": "wrangler d1 execute mdqp-db --remote --file=database_init.sql",
+    "db:schema:gen": "node scripts/gen-test-schema.mjs",
+    "github:sync": "node scripts/sync-github.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.13.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260820.1",
+    "esbuild": "^0.25.0",
+    "wrangler": "^4.125.0"
+  }
+}
