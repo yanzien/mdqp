@@ -19,7 +19,7 @@ const app = new Hono();
 
 const GUEST_LIMIT = 5;
 const PAGE_SIZE = 20;
-const VERSION = '4.34.0';
+const VERSION = '4.37.1';
 const SEARCH_MAX = 100;
 const RESERVED = new Set([
   'api', 'raw', 'new', 'edit', 'u', 'user', 'users', 'admin', 'login', 'logout',
@@ -28,9 +28,9 @@ const RESERVED = new Set([
 ]);
 
 // 高级功能列表（feature_flags 的 key 列表）
-const FEATURE_KEYS = ['custom_slug', 'max_views', 'password', 'expiry', 'collaboration', 'login_required', 'max_readers', 'comments'];
-// 默认功能开关（custom_slug 和 max_readers 默认关闭）
-const DEFAULT_FEATURES = { custom_slug: 0, max_views: 1, password: 1, expiry: 1, collaboration: 1, login_required: 1, max_readers: 0, comments: 1 };
+const FEATURE_KEYS = ['custom_slug', 'max_views', 'password', 'expiry', 'collaboration', 'login_required', 'max_readers', 'comments', 'daily_read_limit'];
+// 默认功能开关（custom_slug、max_readers、daily_read_limit 默认关闭）
+const DEFAULT_FEATURES = { custom_slug: 0, max_views: 1, password: 1, expiry: 1, collaboration: 1, login_required: 1, max_readers: 0, comments: 1, daily_read_limit: 0 };
 
 app.use('/api/*', cors());
 
@@ -699,10 +699,15 @@ const DF_CHAT = 1, DF_SITE = 2, DF_CLIPBOARD = 4;
 async function getSiteConfig(db, kv) {
   let m = {};
   try {
-    const rows = await db.prepare("SELECT key,value FROM site_settings WHERE key IN ('site_mode','maintenance_title','maintenance_text','disabled_features')").all();
+    const rows = await db.prepare("SELECT key,value FROM site_settings WHERE key IN ('site_mode','maintenance_title','maintenance_text','disabled_features','read_limit_enabled','read_limit_daily')").all();
     (rows.results || []).forEach((r) => { m[r.key] = r.value; });
   } catch { /* D1 故障降级为默认配置 */ }
   const df = parseInt(m.disabled_features || '0', 10) || 0;
+  // v4.36：单人每日阅读上限（默认关闭；默认额度 20）
+  const readLimit = {
+    enabled: m.read_limit_enabled === '1',
+    daily: Math.max(1, Math.min(1000, parseInt(m.read_limit_daily || '20', 10) || 20))
+  };
   // v4.31：配额超阈值时自动关闭聊天，前端据此隐藏入口（读 KV 不烧 D1）
   let chatAutoOff = false;
   try { chatAutoOff = !!(kv && await kv.get('chat_autodisable')); } catch {}
@@ -715,9 +720,78 @@ async function getSiteConfig(db, kv) {
       site: !!(df & DF_SITE),
       clipboard: !!(df & DF_CLIPBOARD)
     },
-    chat_auto_disabled: chatAutoOff
+    chat_auto_disabled: chatAutoOff,
+    read_limit: readLimit
   };
 }
+// ========== v4.36：单人每日阅读上限 ==========
+// 站点管控开启后，每个「人」每天（UTC 日，北京 08:00 归零）最多读 N 个剪贴板。
+// VIP / 管理员 / 开发者豁免。表未迁移或读库异常时一律放行，不能把正常阅读带崩。
+async function enforceReadLimit(db, identity, c) {
+  let cfg;
+  try { cfg = await getSiteConfig(db, c.env.SITE_KV); } catch { return null; }
+  const lim = cfg && cfg.read_limit;
+  if (!lim || !lim.enabled || !lim.daily) return null;
+
+  if (identity.type === 'user') {
+    let u = null;
+    try {
+      u = await db.prepare('SELECT role, admin_level, is_vip, vip_until FROM users WHERE id = ?').bind(String(identity.userId)).first();
+    } catch { return null; }
+    if (adminLevelOf(u?.role, u?.admin_level) >= 1 || isVipActive(u)) return null;
+  }
+
+  const readerId = identity.type === 'user' ? ('u-' + identity.userId) : guestFingerprint(c.req.raw);
+  const day = new Date().toISOString().slice(0, 10);
+  try {
+    const row = await db.prepare('SELECT cnt FROM user_daily_reads WHERE reader_id = ? AND day = ?').bind(readerId, day).first();
+    const used = row?.cnt || 0;
+    if (used >= lim.daily) return { error: 'user_read_limit_reached', limit: lim.daily, used };
+    await db.prepare(
+      'INSERT INTO user_daily_reads (reader_id, day, cnt) VALUES (?, ?, 1) ON CONFLICT(reader_id, day) DO UPDATE SET cnt = cnt + 1'
+    ).bind(readerId, day).run();
+  } catch { return null; }
+  return null;
+}
+
+// v4.37 剪贴板级「单人每日阅读上限」：默认只有 VIP / 管理员能用，管理员可在后台单独授予。
+async function canUseClipDailyLimit(db, identity) {
+  if (!identity || identity.type !== 'user' || !identity.userId) return false;
+  try {
+    if (await isAdminIdentity(db, identity)) return true;
+  } catch { /* 读库异常按无权限处理 */ }
+  try {
+    if (await isVipIdentity(db, identity)) return true;
+  } catch { /* 同上 */ }
+  try {
+    return !!(await getUserFeatures(db, identity.userId)).daily_read_limit;
+  } catch { return false; }
+}
+
+// 按「这张剪贴板 + 这个读者 + UTC 日」计数。VIP / 管理员 / 作者豁免；读库异常一律放行。
+async function enforceClipDailyLimit(db, identity, c, clipId, limit) {
+  if (!(limit > 0)) return null;
+  if (identity.type === 'user') {
+    let u = null;
+    try {
+      u = await db.prepare('SELECT role, admin_level, is_vip, vip_until FROM users WHERE id = ?').bind(String(identity.userId)).first();
+    } catch { return null; }
+    if (adminLevelOf(u?.role, u?.admin_level) >= 1 || isVipActive(u)) return null;
+  }
+  const readerId = identity.type === 'user' ? ('u-' + identity.userId) : guestFingerprint(c.req.raw);
+  const day = new Date().toISOString().slice(0, 10);
+  const cid = String(clipId);
+  try {
+    const row = await db.prepare('SELECT cnt FROM clip_daily_reads WHERE clip_id = ? AND reader_id = ? AND day = ?').bind(cid, readerId, day).first();
+    const used = row?.cnt || 0;
+    if (used >= limit) return { error: 'clip_daily_limit_reached', limit, used };
+    await db.prepare(
+      'INSERT INTO clip_daily_reads (clip_id, reader_id, day, cnt) VALUES (?, ?, ?, 1) ON CONFLICT(clip_id, reader_id, day) DO UPDATE SET cnt = cnt + 1'
+    ).bind(cid, readerId, day).run();
+  } catch { return null; }
+  return null;
+}
+
 function objToDisabledFeatures(o) { let b = 0; if (o) { if (o.chat) b |= DF_CHAT; if (o.site) b |= DF_SITE; if (o.clipboard) b |= DF_CLIPBOARD; } return b; }
 async function isUserFeatureDisabled(db, userId, bit) {
   const u = await db.prepare('SELECT disabled_features FROM users WHERE id = ?').bind(String(userId)).first();
@@ -1004,6 +1078,13 @@ app.post('/api/admin/site-config', async (c) => {
   await set('maintenance_title', title);
   await set('maintenance_text', text);
   await set('disabled_features', String(df));
+  // v4.36：单人每日阅读上限（开关 + 每日额度）
+  const rl = body.read_limit || {};
+  const daily = Math.max(1, Math.min(1000, parseInt(rl.daily, 10) || 20));
+  await set('read_limit_enabled', rl.enabled ? '1' : '0');
+  await set('read_limit_daily', String(daily));
+  // 站点配置有 300s 的 KV 缓存，改完立刻失效，否则管理员要等 5 分钟才看到生效
+  try { if (c.env.SITE_KV) await c.env.SITE_KV.delete('cache:site_config'); } catch {}
   return c.json({ ok: true, config: await getSiteConfig(db, c.env.SITE_KV) });
 });
 
@@ -1615,6 +1696,7 @@ app.get('/api/clips', async (c) => {
       views: r.views,
       login_required: !!r.login_required,
       max_readers: r.max_readers,
+      daily_read_limit: r.daily_read_limit || 0,
       // v4.7.5 反馈 #5：列表也返回标签（此前只在 /api/me/clips 返回，首页卡片永远空）
       tags: parseTags(r.tags),
       created_at: r.created_at,
@@ -1658,6 +1740,33 @@ app.get('/api/clips/:clipId', async (c) => {
     const pwd = c.req.query('pwd') || c.req.header('X-Clip-Password') || '';
     if (!pwd) return c.json({ error: 'password_required', title: r.title || '受保护的剪贴板' }, 401);
     if ((await hashPassword(pwd)) !== r.password_hash) return c.json({ error: 'password_wrong' }, 403);
+  }
+
+  // === v4.36: 单人每日阅读上限（作者/管理员/VIP 豁免）===
+  if (!mine) {
+    const limited = await enforceReadLimit(db, identity, c);
+    if (limited) {
+      return c.json({
+        error: 'gone',
+        reason: limited.error,
+        limit: limited.limit,
+        used: limited.used,
+        message: `今天最多读 ${limited.limit} 篇，明天 08:00 再来看`
+      }, 410);
+    }
+  }
+
+  // === v4.37: 这张剪贴板自己的「单人每日阅读上限」 ===
+  if (!mine && (r.daily_read_limit || 0) > 0) {
+    const limited = await enforceClipDailyLimit(db, identity, c, clipId, r.daily_read_limit);
+    if (limited) {
+      return c.json({
+        error: 'gone',
+        reason: limited.error,
+        limit: limited.limit,
+        message: `这篇你今天已经读过 ${limited.limit} 次了，明天 08:00 再来看`
+      }, 410);
+    }
   }
 
   // === v4.0: 唯一读者追踪 ===
@@ -1779,6 +1888,7 @@ app.post('/api/clips', async (c) => {
   const isPublic = body.is_public !== false;
   const expiresAt = parseExpiry(body.expires_in);
   const maxViews = Math.max(0, parseInt(body.max_views || '0') || 0);
+  const dailyReadLimit = Math.max(0, Math.min(1000, parseInt(body.daily_read_limit || '0') || 0));
   const passwordHash = body.password ? await hashPassword(String(body.password)) : '';
 
   // === v4.0: 功能开关检查 ===
@@ -1789,6 +1899,7 @@ app.post('/api/clips', async (c) => {
     if (maxViews > 0 && !flags.max_views) return c.json({ error: 'feature_disabled', message: '你没有设置阅读次数限制的权限' }, 403);
     if (body.login_required && !flags.login_required) return c.json({ error: 'feature_disabled', message: '你没有设置登录可见的权限' }, 403);
     if ((body.max_readers || 0) > 0 && !flags.max_readers) return c.json({ error: 'feature_disabled', message: '你没有设置读者数限制的权限' }, 403);
+    if (dailyReadLimit > 0 && !(await canUseClipDailyLimit(db, identity))) return c.json({ error: 'feature_disabled', message: '你没有设置单人每日阅读上限的权限（VIP / 管理员可用）' }, 403);
   }
 
   let ownerType, ownerId, ownerName, editableByAnyone;
@@ -1873,9 +1984,9 @@ app.post('/api/clips', async (c) => {
   await db.prepare(
     `INSERT INTO clipboards
       (clip_id, title, content, owner_type, owner_id, owner_name, is_public, editable_by_anyone,
-       password_hash, expires_at, max_views, login_required, max_readers, tags)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-  ).bind(clipId, title, content, ownerType, ownerId, ownerName, isPublic ? 1 : 0, editableByAnyone, passwordHash, expiresAt, maxViews, loginRequired, maxReaders, tagsStr).run();
+       password_hash, expires_at, max_views, login_required, max_readers, tags, daily_read_limit)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  ).bind(clipId, title, content, ownerType, ownerId, ownerName, isPublic ? 1 : 0, editableByAnyone, passwordHash, expiresAt, maxViews, loginRequired, maxReaders, tagsStr, dailyReadLimit).run();
 
   // M3 埋点：剪贴板创建（旁路，失败不影响返回）
   await logEvent(db, 'mdqp', 'clip.create', ownerType === 'user' ? ownerId : '', clipId, isPublic ? 'public' : 'private');
@@ -1943,11 +2054,19 @@ app.put('/api/clips/:clipId', async (c) => {
     await db.prepare('UPDATE comments SET clip_id = ? WHERE clip_id = ?').bind(newSlug, clipId).run();
     // 同步更新读者追踪
     await db.prepare('UPDATE clip_readers SET clip_id = ? WHERE clip_id = ?').bind(newSlug, clipId).run();
+    // 同步每日阅读计数（迁移未执行时不阻断改名）
+    try { await db.prepare('UPDATE clip_daily_reads SET clip_id = ? WHERE clip_id = ?').bind(newSlug, clipId).run(); } catch (_) {}
     newClipId = newSlug;
   }
 
   const loginRequired = body.login_required !== undefined ? (body.login_required ? 1 : 0) : (r.login_required || 0);
   const maxReaders = body.max_readers !== undefined ? Math.max(0, parseInt(body.max_readers) || 0) : (r.max_readers || 0);
+  const dailyReadLimit = body.daily_read_limit !== undefined
+    ? Math.max(0, Math.min(1000, parseInt(body.daily_read_limit) || 0))
+    : (r.daily_read_limit || 0);
+  if (body.daily_read_limit !== undefined && dailyReadLimit > 0 && identity.type === 'user' && !(await canUseClipDailyLimit(db, identity))) {
+    return c.json({ error: 'feature_disabled', message: '你没有设置单人每日阅读上限的权限（VIP / 管理员可用）' }, 403);
+  }
 
   // v4.6: 标签（未传则保持原值；传了按等级限额截断）
   const tagsStr = body.tags !== undefined ? serializeTags(body.tags, editBen.benefits.tags) : (r.tags || '');
@@ -1970,8 +2089,8 @@ app.put('/api/clips/:clipId', async (c) => {
 
   await db.prepare(
     `UPDATE clipboards SET title = ?, content = ?, is_public = ?, expires_at = ?, max_views = ?,
-       password_hash = ?, updated_at = datetime('now'), login_required = ?, max_readers = ?, tags = ? WHERE clip_id = ?`
-  ).bind(title, content, isPublic, expiresAt, maxViews, passwordHash, loginRequired, maxReaders, tagsStr, newClipId).run();
+       password_hash = ?, updated_at = datetime('now'), login_required = ?, max_readers = ?, tags = ?, daily_read_limit = ? WHERE clip_id = ?`
+  ).bind(title, content, isPublic, expiresAt, maxViews, passwordHash, loginRequired, maxReaders, tagsStr, dailyReadLimit, newClipId).run();
 
   return c.json({ ok: true, clip_id: newClipId, tags: parseTags(tagsStr) });
 });
@@ -2902,19 +3021,21 @@ app.get('/api/admin/users', async (c) => {
 
   const whereParts = [];
   const params = [];
-  if (q) { whereParts.push('(u.username LIKE ? OR u.display_name LIKE ?)'); params.push(`%${q}%`, `%${q}%`); }
+  // v4.37 修复：whereParts 作用于外层子查询（别名 sub），不是内层的 u。
+  // 之前写 u.username 等，只要带筛选条件就 no such column → 500，表现为「筛选完全不能用」。
+  if (q) { whereParts.push('(sub.username LIKE ? OR sub.display_name LIKE ?)'); params.push(`%${q}%`, `%${q}%`); }
   if (source) {
-    if (source === 'unset') whereParts.push("(u.source IS NULL OR u.source = '')");
-    else { whereParts.push('u.source = ?'); params.push(source); }
+    if (source === 'unset') whereParts.push("(sub.source IS NULL OR sub.source = '')");
+    else { whereParts.push('sub.source = ?'); params.push(source); }
   }
-  if (from) { whereParts.push('u.created_at >= ?'); params.push(from); }
-  if (to) { whereParts.push('u.created_at <= ?'); params.push(to + ' 23:59:59'); }
+  if (from) { whereParts.push('sub.created_at >= ?'); params.push(from); }
+  if (to) { whereParts.push('sub.created_at <= ?'); params.push(to + ' 23:59:59'); }
   if (activeDays > 0) {
     const cut = new Date(Date.now() - activeDays * 86400000).toISOString().slice(0, 19).replace('T', ' ');
-    whereParts.push('u.last_login >= ?'); params.push(cut);
+    whereParts.push('sub.last_login >= ?'); params.push(cut);
   }
-  if (bannedOnly === '1') whereParts.push('u.banned = 1');
-  else if (bannedOnly === '0') whereParts.push('(u.banned = 0 OR u.banned IS NULL)');
+  if (bannedOnly === '1') whereParts.push('sub.banned = 1');
+  else if (bannedOnly === '0') whereParts.push('(sub.banned = 0 OR sub.banned IS NULL)');
 
   // clip_count 需子查询：既用于筛选（minClips）也用于排序
   const innerSql = `SELECT u.*, (SELECT COUNT(*) FROM clipboards c WHERE c.owner_type = 'user' AND c.owner_id = u.id) AS clip_count FROM users u`;
@@ -2968,6 +3089,39 @@ app.get('/api/admin/users/source-stats', async (c) => {
     total: total?.n || 0,
     distribution: (rows?.results || []).map((r) => ({ source: r.source, count: r.cnt }))
   });
+});
+
+// ========== v4.36：开发者重置任意用户密码 ==========
+// 仅 role === 'developer'；禁止重置自己，避免把自己锁在外面。
+app.post('/api/admin/users/:id/reset-password', async (c) => {
+  const db = c.env.db;
+  const identity = await getIdentity(c);
+  if (identity.type !== 'user') return c.json({ error: 'forbidden' }, 403);
+  const oper = await db.prepare('SELECT role FROM users WHERE id = ?').bind(String(identity.userId)).first();
+  if (oper?.role !== 'developer') return c.json({ error: 'forbidden', message: '仅开发者可重置密码' }, 403);
+
+  const targetId = c.req.param('id');
+  if (String(targetId) === String(identity.userId)) {
+    return c.json({ error: 'cannot_reset_self', message: '不能重置自己的密码' }, 400);
+  }
+  const target = await db.prepare('SELECT id, username FROM users WHERE id = ?').bind(targetId).first();
+  if (!target) return c.json({ error: 'not_found', message: '用户不存在' }, 404);
+
+  let body;
+  try { body = await c.req.json(); } catch { return c.json({ error: 'bad_json' }, 400); }
+  const pwd = String(body.password || '');
+  if (pwd.length < 6 || pwd.length > 64) {
+    return c.json({ error: 'password_invalid', message: '密码需 6–64 位' }, 400);
+  }
+
+  await db.prepare('UPDATE users SET password_hash = ? WHERE id = ?')
+    .bind(await hashPassword(pwd), targetId).run();
+  // 留痕：通知本人，避免对方不知道密码为什么突然变了
+  try {
+    await createNotification(db, String(target.id), 'password_reset', '🔑 登录密码已被重置',
+      '站长重置了你的登录密码，旧密码已失效。新密码请向站长索取。', '/');
+  } catch {}
+  return c.json({ ok: true, message: `已重置 ${target.username || '该用户'} 的密码，并已通知本人` });
 });
 
 app.patch('/api/admin/users/:id', async (c) => {
