@@ -1,42 +1,27 @@
-# mdqp — Markdown Quickly Paste
+# mdqp — Markdown 云剪贴板
 
-> **Markdown 快速云剪贴板**：粘上就走，拿链接就能分享。**不登录也能用**，登录后不限量且只有你能改自己的内容。
+> 粘上就走，拿链接就能分享。不登录也能用，登录后不限量且只有你能改自己的内容。
 
-由 [Cloudflare Workers + D1](https://workers.cloudflare.com/) 全栈托管，登录由 [cpoauth](https://www.cpoauth.com/) 提供 OAuth 2.0 身份。
+线上地址：<https://mdqp.pages.dev>
+
+用 Cloudflare Pages + D1 + KV 跑的单 Worker 应用，前端是原生 SPA（无框架、无构建），登录走 cpoauth OAuth 2.0。
 
 ---
 
-## 功能
+## 能做什么
 
-- **免登录可用**——游客直接用，无需注册；登录用户享受完整权限。
-- **三种身份**
-  - 登录用户（cpoauth）：随时新建 / 修改 / 删除**自己的**剪贴板，无数量限制。
-  - 游客（未登录）：也能新建，但**最多 5 个**，且其剪贴板标记为「任何人可编辑/删除」（协作剪贴板）。
-  - 任何人：可浏览公开列表、凭短链 ID 访问任意剪贴板、查看作者主页。
-- **Markdown 原生**：实时渲染预览，支持标题/列表/代码/表格/引用等。
-  - ✨ **代码语法高亮**（highlight.js，深浅双主题自适应）
-  - ✨ **目录大纲**：编辑器与查看页均有「📑 目录」按钮，自动提取标题并可点击跳转
-- **双主题**：右上角 🌙/☀️ 一键切换浅色 / 深色，记忆偏好。
-- **作者主页**：点击作者名查看其公开剪贴板（`/u/<id>`）。
-- **公开 / 私有**：可设为出现在公开列表，或仅凭链接访问。
-- **CloudPaste 式增强**
-  - ⏳ 定时过期（1h / 1d / 7d / 30d）
-  - 👁 阅读次数上限
-  - 🔒 访问密码（SHA-256 哈希，服务端校验）
-  - 🔗 自定义短链（slug）
-  - 📄 `/raw/<id>` 原始文本直链 + 分享二维码
+- **免登录可用**：游客直接新建，最多 5 个，且这些剪贴板默认任何人可编辑。
+- **登录用户**：cpoauth 登录，自己的剪贴板不限量、随时改；每天新建 5 个 / 每月 50 个。
+- **Markdown 原生**：实时预览，支持标题 / 列表 / 代码 / 表格 / 引用，带语法高亮和目录大纲。
+- **双主题**：浅色 / 深色一键切换，记住偏好。
+- **单篇增强**：定时过期、阅读次数上限、访问密码、自定义短链、`/raw/<id>` 原文直链。
+- **单人每日阅读上限**：全站开关 + 单篇开关，VIP / 管理员豁免。
+- **互动**：评论（Markdown + @用户）、单聊 / 群聊、公告置顶。
+- **VIP 与邀请**：专属标识、字数豁免；邀请码好友注册双方得奖励。
+- **快捷建站（qsites）**：普通用户可建 3 个静态站，文件存 KV，独立域名 `qsites.pages.dev`。
+- **管理后台**：封禁 / 删号、改限额、授权功能、设 VIP、授予管理员、站点管控、配额刹车、开发者重置密码。
 
-### v4.0 新增
-
-- 🎫 **VIP 系统**：管理员可授予 VIP（金色标识）；开通引导加站长微信。
-- 🎁 **邀请系统**：生成专属邀请码 + 链接。被邀请者**首次**通过链接登录，双方各 +1；tier 奖励（1人→全功能 / 3人→VIP / 5人→不限字数+置顶 / 10人→开发者大礼包），被邀请者额外获「自定义短链」权限。
-- 💬 **评论**：登录用户可评论，支持 Markdown + @站内用户，每条 50 等效字上限。
-- 🔐 **登录门禁**：作者可设「仅登录用户可查看」，未登录访问显示登录引导。
-- 👥 **唯一读者限制**：按独立访客计数（非浏览次数）；游客用设备指纹识别。
-- ⚙️ **功能开关**：管理员可单独为每个用户开关高级功能（自定义短链、密码、过期、协作、登录可见、读者上限、评论）。
-- 📢 **公告**：管理员可在首页置顶公告（支持 Markdown）。
-- ✏️ **短链修改**：有自定义短链权限者可改已发布剪贴板的短链，旧链接自动跳转。
-- 🛡 **管理员权限颜色梯度**：按权限从低到高 蓝→绿→橙→红→紫，开发者/最高权限为紫色。
+完整功能与规则见 [`docs/help.md`](docs/help.md)。版本变动见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ---
 
@@ -44,12 +29,14 @@
 
 | 层 | 方案 |
 |---|---|
-| 前端 | 原生 HTML/CSS/JS（SPA，无构建步骤） |
-| 后端 | Cloudflare Worker（[Hono](https://hono.dev/) 框架） |
-| 数据库 | Cloudflare D1（SQLite，serverless） |
-| 身份 | cpoauth OAuth 2.0（Authorization Code + PKCE） |
-| 渲染 | marked.js + DOMPurify + highlight.js |
-| 部署 | `wrangler deploy`（Workers Static Assets 托管前端） |
+| 前端 | 原生 HTML / CSS / JS，原生 SPA（`showView` + `data-link` + `pushState`），无构建 |
+| 后端 | 单个 Cloudflare Worker，Hono 路由，入口 `src/worker.js` |
+| 数据库 | Cloudflare D1（SQLite） |
+| 文件存储 | Cloudflare KV（用户站点、缓存、配额计数） |
+| 身份 | cpoauth OAuth 2.0（Authorization Code + PKCE），另有密码登录兜底 |
+| 部署 | Cloudflare Pages，`pages-build/` 里是构建产物 + `_worker.js` |
+
+本机无需装全局工具，依赖都锁在 `node_modules/`，Node 用 20+（当前开发用 22）。
 
 ---
 
@@ -57,110 +44,103 @@
 
 ```bash
 npm install
-npm run dev        # 启动本地 Worker + D1（默认 http://localhost:8787）
+npm run db:init:local     # 首次：初始化本地 D1（.wrangler/ 下）
+npm run dev               # 先构建 pages-build，再起 Pages 本地服务
 ```
 
-本地 D1 初始化（开发用）：
+打开 <http://localhost:8788>（`wrangler pages dev` 默认端口，可用 `--port` 改）。
+
+本地测试接口（另开一个终端，需 dev 已启动）：
 
 ```bash
-npm run db:init    # 等价于 wrangler d1 execute mdqp-db --local --file=database_init.sql
+npm run test:local        # 游客创建 / 限额 / 协作 / 密码 / 短链 / 鉴权等核心逻辑
 ```
 
-> 说明：游客模式在本地用 `X-Guest-Id` 请求头区分；浏览器端自动用 localStorage 生成一个固定 guest UUID。
+说明：
 
-可选 API 冒烟测试（需先 `npm run dev` 起在 8787）：
+- 游客身份靠请求头 `X-Guest-Id` 区分，浏览器端用 localStorage 生成固定 UUID。
+- 本地 OAuth 回调需要在 cpoauth 后台配置，且回调地址一旦建应用就不能改。省事的做法是**本地不测 OAuth**，直接访问线上站测登录；详见下方「OAuth 回调」。
+- 改前端样式 / 脚本后要重新 `npm run build`，`wrangler pages dev` 不会自动打包 worker。
+
+---
+
+## 发布
+
+日常发布按这个顺序，脚本都在 `package.json` 里：
 
 ```bash
-node test_local.mjs   # 覆盖游客创建/限额/协作/密码/短链/无身份拒访等核心逻辑
+npm run docs:sync         # 把 CHANGELOG.md → app.js，docs/help.md → D1 的 pages.help
+npm run build             # 打包 src/worker.js → pages-build/_worker.js，复制 public/
+npm run deploy:prod       # 部署到生产项目 mdqp，必须带 --skip-caching
+```
+
+`docs:sync` / `docs:check` 都要 Cloudflare 凭证（要读写 D1），没配 token 会直接报错。只有改了 CHANGELOG 或 `docs/help.md` 时才必须跑；纯前端样式改动只需 `build` + `deploy:prod`。
+
+几点必须知道：
+
+- **必须先 `npm run build` 再部署**。`pages-build/` 是产物目录，`build` 会先清空它再重新生成。
+- **部署命令要带 `--skip-caching`**，否则 Pages 可能发旧版本。`deploy:prod` 已经带上。
+- `docs:sync` 里的帮助页写 D1 需要 Cloudflare 凭证（见下）；只有改了 `docs/help.md` 才必须跑它。更新日志同步是纯本地文件写入，不需要凭证。
+- `docs:sync` 打印「已是最新无需写入」**不一定可信**，直接用 `grep` 查 `public/app.js` 和 D1 确认。
+- 加新数据库列必须先跑迁移再部署，否则 worker 查列会 500。
+
+文档自检（可选，同样要凭证）：
+
+```bash
+npm run docs:check        # 检查 CHANGELOG / help 是否落后，没同步则退出码 1
+```
+
+部署后冒烟检查（只读，25 项，失败退出码 1，不需要凭证）：
+
+```bash
+npm run smoke                                  # 检查生产站
+node scripts/smoke.mjs https://xxx.pages.dev     # 检查指定预览地址
 ```
 
 ---
 
-## 部署（需你本人操作）
+## Cloudflare 凭证
 
-> ⚠️ 本项目需要 Cloudflare 账号授权，且涉及 OAuth 回调地址配置。**以下命令需要你自己在终端跑**（CI/沙箱无法替你完成浏览器授权）。
+本项目部署与 D1 操作用 Cloudflare API Token，**不要写进任何文件或 git**。
 
-### 1. 登录 Cloudflare
-
-```bash
-npx wrangler login      # 会打开浏览器让你授权，按提示完成
-```
-
-### 2. 创建 D1 数据库，并把返回的 database_id 填进 `wrangler.toml`
+脚本从环境变量 `CLOUDFLARE_API_TOKEN` 读取。本机把 token 存在 Windows 凭证管理器里，用的时候取出来注入环境变量，不落盘：
 
 ```bash
-npx wrangler d1 create mdqp-db
+TOKEN=$(printf 'protocol=https\nhost=cloudflare.com\nusername=mdqp-deploy\n\n' \
+  | git credential fill 2>/dev/null | grep '^password=' | sed 's/^password=//')
+CLOUDFLARE_API_TOKEN="$TOKEN" npm run deploy:prod
 ```
 
-把命令输出的 `database_id` 复制到 `wrangler.toml` 的：
+注意：
 
-```toml
-[[d1_databases]]
-binding = "db"
-database_name = "mdqp-db"
-database_id = "此处替换为真实 id"
-```
-
-### 3. 初始化数据库表
-
-```bash
-npm run db:init:remote   # wrangler d1 execute mdqp-db --remote --file=database_init.sql
-```
-
-### 4. 注入 cpoauth 凭据（secret，**不要写进代码/README**）
-
-```bash
-npx wrangler secret put CPOAUTH_CLIENT_ID
-npx wrangler secret put CPOAUTH_CLIENT_SECRET
-```
-
-按提示分别粘贴你的 cpoauth Client ID 与 Client Secret。
-
-> **可选**：若你希望把回调地址写死（而不是自动按当前域名拼），可额外注入一个 secret：
-> ```bash
-> npx wrangler secret put CPOAUTH_REDIRECT_URI
-> # 粘贴：https://mdqp.<你的子域>.workers.dev/api/auth/callback
-> ```
-> 不设则代码自动用「当前访问域名 + /api/auth/callback」，本地与线上通吃。
-
-### 5. 部署
-
-```bash
-npm run deploy           # wrangler deploy
-```
-
-部署成功后终端会给出地址，形如 `https://mdqp.<你的子域>.workers.dev`。
-
-### 6. 在 cpoauth 开发者后台设置回调地址
-
-> cpoauth 创建应用后**不能修改** Redirect URI，所以请按下面的原则注册，**每个稳定地址只建一次**，避免反复新建应用。
-
-**推荐做法**：
-1. 先部署拿到 workers.dev 地址，在 cpoauth 建**一个**应用，Redirect URI 填：
-   ```
-   https://mdqp.<你的子域>.workers.dev/api/auth/callback
-   ```
-2. 之后**永远用这个地址登录**（哪怕你本地开发，也直接在部署好的站点上测 OAuth，不要在 localhost 跑 OAuth）。
-3. 若以后绑定自定义域名（如 `mdqp.yanzien.eu.org`），**再建第 2 个应用**填自定义域名的回调即可，旧应用不用删。
-
-> 若你之后绑定自定义域名（如 `mdqp.yanzien.eu.org`），需把对应域名的回调地址也加进去：
-> `https://mdqp.yanzien.eu.org/api/auth/callback`
-
-回调地址不匹配时，登录会跳回首页并提示 `token_failed / redirect_uri` 类错误。
+- 没有 `user:read` 权限的 token，`/user/tokens/verify` 会报 `Invalid API Token`，但 D1 和 Pages 完全能用。别拿 verify 判断 token 死活，直接跑 `npm run deploy:prod` 试。
+- 部署成功后 Cloudflare 会轮转作废 wrangler 配置里缓存的 token，之后直接 curl API 会报 `code:10000`。需要 API 操作要么放部署前做，要么重新授权。
+- cpoauth 的 Client ID / Secret 是 Worker Secret，用 `wrangler pages secret put` 注入，绝不写进代码或本文件。
 
 ---
 
-## 权限模型（速查）
+## 首次从零搭建
 
-| 身份 | 新建 | 修改 | 删除 | 数量上限 |
-|---|---|---|---|---|
-| 登录用户 | ✅ | 自己的随时改 | 自己的 | 日限 5 / 月限 50 |
-| 游客 | ✅ | 自己的 + 协作剪贴板 | 自己的 + 协作剪贴板 | **周限 5 个** |
+上面的命令假设项目已存在。换账号或全新部署时，按这个顺序来：
 
-- 所有用户（管理员除外）每个剪贴板字数上限 **150 等效字**（CJK 全算 1，英文/标点折半，Math.ceil 取整）。
-- 游客剪贴板默认 `editable_by_anyone=1`：任何登录访客都能改动或删掉它，请勿放重要内容。
-- 协作剪贴板：协作者可改内容/标题，但不能改归属者的过期/密码/次数设置（防反锁作者）。
-- 管理员可在后台为每个用户单独开关高级功能、设 VIP、调整限额。
+1. `npm install`
+2. `npm run db:create` — 创建 D1，把输出的 `database_id` 填进 `wrangler.toml` 的 `[[d1_databases]]`。
+   `wrangler.toml` 里 D1 / KV 的真实 ID 已经在文件里，换新账号要换。
+3. `npm run db:init:remote` — 初始化远程 D1。
+   ⚠️ `database_init.sql` 是基础表，历史新增的列靠 `migrate_*.sql` / `migrations/` 补。全新库要建到最新，用 `npm run db:schema:gen` 生成合并 schema 再导入，别只跑 `database_init.sql` 就以为完事。
+4. 在 Cloudflare Pages 建项目 `mdqp`，绑定 D1 `db` 与 KV `SITE_KV`（名字要和 `wrangler.toml` 一致）。
+5. 注入 cpoauth 两个 secret：`wrangler pages secret put CPOAUTH_CLIENT_ID --project-name mdqp`、`CPOAUTH_CLIENT_SECRET` 同理。
+6. `npm run build && npm run deploy:prod`。
+7. 在 cpoauth 后台配回调地址（见下）。
+
+### OAuth 回调
+
+cpoauth 建应用后 Redirect URI 不能改。每个稳定地址只建一次应用：
+
+- 线上：`https://mdqp.pages.dev/api/auth/callback`
+- 想用自定义域名，再单独建一个应用填那个域名的回调。
+
+不设 `CPOAUTH_REDIRECT_URI` 时代码自动用「当前访问域名 + `/api/auth/callback`」，本地和线上通吃。回调不匹配时登录会跳回首页并报 `token_failed / redirect_uri`。
 
 ---
 
@@ -168,29 +148,43 @@ npm run deploy           # wrangler deploy
 
 ```
 mdqp/
-├── wrangler.toml        # Worker 配置（D1 绑定、Assets、compat date）
-├── database_init.sql    # D1 建表 SQL
-├── package.json         # 依赖与脚本
+├── wrangler.toml            # Pages 配置：产物目录、D1 / KV 绑定
+├── wrangler.test.toml       # 测试站配置（独立 D1 / KV）
+├── package.json             # 依赖与脚本
+├── database_init.sql        # 基础建表（需配合 migrate_*.sql）
+├── migrate_*.sql            # 历次结构迁移
+├── migrations/              # 按版本归档的迁移
+├── CHANGELOG.md             # 版本变动（面向用户）
+├── DESIGN.md                # 设计说明书（改 UI 前先读）
 ├── src/
-│   ├── worker.js        # 主入口：API 路由 + 权限 + SPA 回退
-│   ├── auth.js          # JWT 签发/校验 + 密码哈希
-│   ├── oauth.js         # cpoauth 登录回调（PKCE + state 防 CSRF）
-│   └── types.ts         # 环境绑定类型定义
-└── public/
-    ├── index.html       # SPA 外壳
-    ├── app.js           # 前端路由 / 身份 / 剪贴板 CRUD / 分享
-    └── style.css        # 浅色/深色主题样式
+│   ├── worker.js            # 主入口：Hono 路由 / 权限 / SPA 回退
+│   ├── auth.js              # JWT + 密码哈希
+│   └── oauth.js             # cpoauth 登录回调（PKCE + state）
+├── public/                  # 前端静态资源（无构建，直接拷贝）
+│   ├── index.html           # SPA 外壳
+│   ├── app.js               # 路由 / CRUD / 编辑器 / 管理页
+│   ├── style.css            # 基础样式
+│   ├── redesign.css         # 改版覆盖
+│   ├── responsive.css       # 全端适配
+│   ├── polish.css           # 视觉收口（去 AI 味 / 行楷标题）
+│   └── vendor/              # 本地第三方库（不用 CDN）
+├── scripts/
+│   ├── build-pages.mjs      # 构建产物
+│   ├── sync-docs.mjs        # CHANGELOG / help 同步
+│   ├── smoke.mjs            # 线上冒烟检查
+│   ├── gen-test-schema.mjs  # 生成合并后的建库 schema
+│   └── sync-github.mjs      # 源码同步到 GitHub
+├── docs/                    # help / about / roadmap 等
+└── pages-build/             # 构建产物（gitignore，别手改）
 ```
 
 ---
 
-## 安全说明
+## 已知约束
 
-- ✅ cpoauth 登录：标准 OAuth 2.0，密码不经过本站。
-- 🔑 cpoauth 凭据仅作为 **Worker Secret** 注入，绝不存在前端代码或仓库中。
-- 🔒 访问密码以 SHA-256 哈希存储，服务端校验，不落明文。
-- ⚠️ 游客身份仅靠浏览器本地 UUID + 请求头标识，**可被技术手段冒充**，故游客剪贴板设计上就是「任何人可编辑」的公开协作内容。
+- 免费版 D1 每天 5M 行读配额，耗尽后所有 SELECT 接口 500（`/api/health` 不受影响）。后台有 80% 自动刹车，写 KV 关掉聊天入口。
+- 站点配置有 300s KV 缓存，改 `site_settings` 后要删 `cache:site_config` 才立即生效。
+- 前端第三方依赖全部本地放在 `public/vendor/`，不要改成 CDN（会被墙导致白屏）。
+- 删用户数据要二次确认，D1 自带 30 天 Time Travel。
 
-## License
-
-MIT
+本作品为个人项目，仅供学习与交流。
